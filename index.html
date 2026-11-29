@@ -3,131 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Engineering portfolio of Thambara Dahanayaka — manufacturing, maintenance and reliability, industrial automation, process improvement, data analytics and product development.">
+<meta name="description" content="Engineering portfolio of Thambara Dahanayaka: manufacturing, maintenance and reliability, industrial automation, process improvement, data analytics and product development.">
 <meta name="theme-color" content="#101a22">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thambara Dahanayaka | Engineering Portfolio">
 <meta property="og:description" content="Selected engineering projects in manufacturing, automation, product development and data-driven improvement.">
+<link rel="icon" href="images/profile.webp">
 <title>Thambara Dahanayaka | Engineering Portfolio</title>
 <style>
-:root{
-  --bg:#f4f5f3;--surface:#fff;--surface2:#edf1ef;--ink:#17232b;--muted:#65737a;
-  --line:#dce3df;--accent:#087f70;--accent-dark:#075e55;--gold:#c28b3c;
-  --shadow:0 12px 34px rgba(20,38,44,.07);--radius:18px;--max:1120px;
-}
+:root{--bg:#f4f5f3;--surface:#fff;--surface2:#edf1ef;--ink:#17232b;--body:#46545a;--muted:#65737a;--line:#dce3df;--accent:#087f70;--on-accent:#fff;--hero1:#f7f8f5;--hero2:#edf2ef;--glow:rgba(8,127,112,.13);--shadow:0 12px 34px rgba(20,38,44,.07);--radius:18px;--max:1120px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1618;--surface:#162125;--surface2:#1d2b30;--ink:#e8efef;--body:#b6c4c6;--muted:#93a5a8;--line:#26373c;--accent:#2dd4bf;--on-accent:#04211d;--hero1:#101a1d;--hero2:#0f1618;--glow:rgba(45,212,191,.10);--shadow:none;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
-nav{position:sticky;top:0;z-index:20;background:rgba(244,245,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-inner{height:68px;display:flex;align-items:center;gap:25px;overflow-x:auto;white-space:nowrap}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:var(--surface);padding:8px 14px;border-radius:8px}
+.wrap{width:min(var(--max),calc(100% - clamp(30px,6vw,56px)));margin:auto}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{height:64px;display:flex;align-items:center;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
 .brand{font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-right:auto}
 .nav-inner a:not(.brand){font-size:13px;font-weight:650;color:var(--muted)}
-.hero{padding:92px 0 76px;background:radial-gradient(circle at 85% 18%,rgba(8,127,112,.12),transparent 28%),linear-gradient(135deg,#f7f8f5,#edf2ef)}
-.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.17em;font-weight:800;color:var(--accent)}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.065em;max-width:850px;margin:18px 0}
-.hero-copy{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:760px;margin:0}
-.hero-bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:1px solid var(--line);border-radius:999px;font-weight:750;font-size:14px;color:var(--ink);background:var(--surface)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.hero{padding:clamp(48px,8vw,92px) 0 clamp(40px,6vw,64px);background:radial-gradient(circle at 85% 18%,var(--glow),transparent 30%),linear-gradient(135deg,var(--hero1),var(--hero2))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,300px);gap:clamp(24px,5vw,64px);align-items:center}
+.portrait{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:var(--surface)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.055em;margin:16px 0}
+.hero-copy{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:660px;margin:0}
+.hero-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-weight:750;font-size:14px;color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
-.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:48px}
-.pill,.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.65)}
-section{padding:76px 0;border-top:1px solid var(--line)}
-.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:clamp(32px,5vw,52px)}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat strong{display:block;font-size:clamp(24px,4vw,30px);letter-spacing:-.03em;color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--muted);background:var(--surface)}
+section{padding:clamp(48px,7vw,76px) 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:28px;flex-wrap:wrap}
 .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:850}
-h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 0}
+h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.12;margin:8px 0 0}
 .section-intro{max-width:520px;color:var(--muted);margin:0}
-.about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:24px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px}
 .panel,.project,.skill,.timeline-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.panel{padding:28px}
-.panel p:first-child{margin-top:0}
-.panel p:last-child{margin-bottom:0}
-.fact-list{display:grid;gap:12px}
+.panel{padding:clamp(20px,3vw,28px)}
+.panel p:first-child{margin-top:0}.panel p:last-child{margin-bottom:0}
+.fact-list{display:grid;gap:12px;align-content:start}
 .fact{padding:15px 17px;background:var(--surface2);border-radius:13px}
 .fact strong{display:block;font-size:14px}
 .fact span{font-size:13px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.jump a{font-size:13px;font-weight:650;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--body)}
+.jump a:hover{border-color:var(--accent);text-decoration:none}
 .project-list{display:grid;gap:20px}
-.project{padding:28px;overflow:hidden}
-.project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:15px}
-.project-index{font-size:12px;font-weight:850;letter-spacing:.13em;color:var(--accent)}
-.project-type{font-size:12px;color:var(--muted);text-align:right}
-h3{font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:5px 0 10px}
-.project-lead{font-size:16px;color:var(--muted);max-width:900px;margin:0 0 23px}
-.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.case{padding:17px;background:var(--surface2);border-radius:13px}
-.case h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
-.case p{margin:0;font-size:14px;color:#46545a}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.chip{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
-.project-note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.project{padding:clamp(20px,3vw,28px);overflow:hidden}
 .project.featured{border-top:4px solid var(--accent)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.skill{padding:22px}
-.skill h3{font-size:16px;margin:0 0 8px}
-.skill p{font-size:14px;color:var(--muted);margin:0}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 18px;flex-wrap:wrap}
+.project-index{font-size:12px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.project-type{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.45}
+.project-type strong,.project-type span{display:block;font-weight:600}.project-type span{font-weight:400}
+h3{font-size:clamp(19px,2.6vw,22px);line-height:1.25;letter-spacing:-.02em;margin:8px 0 10px}
+.project-lead{color:var(--muted);max-width:860px;margin:0 0 20px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 18px}
+.gallery.one{grid-template-columns:minmax(0,520px)}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
+.gallery.sq img{aspect-ratio:1}
+.gallery figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
+.study{margin-top:14px;border-top:1px solid var(--line)}
+.study summary,.more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-weight:750;font-size:14px;color:var(--accent)}
+.study summary::-webkit-details-marker,.more summary::-webkit-details-marker{display:none}
+.study summary::after,.more summary::after{content:"+";font-size:22px;line-height:1;transition:transform .2s}
+.study[open]>summary::after,.more[open]>summary::after{transform:rotate(45deg)}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;padding-top:4px}
+.case{padding:16px;background:var(--surface2);border-radius:13px}
+.case h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.case p{margin:0;font-size:14px;color:var(--body)}
+.project-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.skill{padding:22px}.skill h3{font-size:16px;margin:0 0 8px}.skill p{font-size:14px;color:var(--muted);margin:0}
 .timeline{display:grid;gap:16px}
-.timeline-item{padding:23px;display:grid;grid-template-columns:170px 1fr;gap:20px}
+.timeline-item{padding:clamp(18px,3vw,23px);display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 20px}
 .date{font-size:13px;color:var(--muted);font-weight:700}
 .timeline-item h3{font-size:18px;margin:0 0 4px}
 .org{font-weight:700;color:var(--accent);font-size:14px}
-.timeline-item ul{margin:10px 0 0;padding-left:19px;color:#46545a;font-size:14px}
-.timeline-item li{margin:5px 0}
-.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.timeline-item ul{margin:10px 0 0;padding-left:19px;color:var(--body);font-size:14px}.timeline-item li{margin:5px 0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
 .cert{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
 .cert small{display:block;color:var(--muted);margin-top:3px}
-.contact{background:#12252a;color:#edf5f2;border-radius:24px;padding:36px}
+.more{margin-top:12px}.more .certs{margin-top:6px}
+.contact{background:#12252a;color:#edf5f2;border-radius:24px;padding:clamp(24px,4vw,36px)}
 .contact p{color:#b8c8c5;max-width:650px}
-.contact a{color:#8ce0d0}
-.contact .btn{color:var(--ink)}
+.contact a{color:#8ce0d0}.contact .btn{color:#17232b;background:#fff;border-color:#fff}
+.contact .btn.primary{background:#2dd4bf;border-color:#2dd4bf;color:#04211d}
 footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
 @media(max-width:760px){
- .wrap{width:min(var(--max),calc(100% - 30px))}
- .nav-inner{gap:17px;height:60px}.hero{padding:65px 0 54px}
- section{padding:55px 0}.section-head{display:block}.section-intro{margin-top:14px}
- .about-grid,.two-col{grid-template-columns:1fr}
- .timeline-item{grid-template-columns:1fr;gap:6px}
- .case-grid,.certs{grid-template-columns:1fr}
- .project{padding:21px}.contact{padding:26px}
+ .hero-grid{grid-template-columns:1fr}.portrait{order:-1;width:150px}
+ .section-head{display:block}.section-intro{margin-top:12px}
+ .project-type{text-align:left}
 }
+@media(max-width:640px){.timeline-item{grid-template-columns:1fr}.nav-inner{gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav><div class="wrap nav-inner">
-  <a class="brand" href="#top">TD<span style="color:var(--accent)">.</span></a>
-  <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Capabilities</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<a class="brand" href="#top">TD<span style="color:var(--accent)">.</span></a>
+<a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Capabilities</a><a href="#education">Education</a><a href="#contact">Contact</a>
 </div></nav>
-
 <main id="top">
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">Manufacturing · Mechanical · Industrial Engineering</div>
-  <h1>Thambara<br>Dahanayaka.</h1>
-  <p class="hero-copy">I work at the intersection of manufacturing systems, mechanical reliability and industrial improvement — turning production problems into structured engineering work through observation, analysis, design and practical implementation.</p>
-  <div class="hero-bottom">
-    <a class="btn primary" href="#projects">Explore engineering projects ↓</a>
-    <a class="btn" href="mailto:thambara04@gmail.com">Contact me</a>
-    <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn ↗</a>
-  </div>
-  <div class="hero-meta">
-    <span class="pill">BSc Engineering (Hons) · Second Class Upper</span>
-    <span class="pill">University of Peradeniya</span>
-    <span class="pill">Mechanical Engineer · Ceylon Beverage International</span>
-    <span class="pill">AMIE (SL)</span>
-  </div>
+<div class="hero-grid">
+<div>
+<div class="eyebrow">Manufacturing, Mechanical and Industrial Engineering</div>
+<h1>Thambara<br>Dahanayaka</h1>
+<p class="hero-copy">I work where manufacturing systems, mechanical reliability and industrial improvement meet, turning production problems into structured engineering work through observation, analysis, design and practical implementation.</p>
+<div class="hero-bottom">
+<a class="btn primary" href="#projects">Explore engineering projects</a>
+<a class="btn" href="mailto:thambara04@gmail.com">Contact me</a>
+<a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div>
+<img class="portrait" src="images/profile.webp" alt="Thambara Dahanayaka" width="640" height="640">
+</div>
+<div class="stats">
+<div class="stat"><strong>85%+</strong><span>monthly mechanical efficiency on can and bottle filling lines</span></div>
+<div class="stat"><strong>9</strong><span>engineering projects documented below</span></div>
+<div class="stat"><strong>3</strong><span>industry roles across aluminium, healthcare and beverage manufacturing</span></div>
+<div class="stat"><strong>18</strong><span>certifications in maintenance, automation and lean</span></div>
+</div>
+<div class="hero-meta">
+<span class="pill">BSc Engineering (Hons), Second Class Upper</span>
+<span class="pill">University of Peradeniya</span>
+<span class="pill">Mechanical Engineer at Ceylon Beverage International</span>
+<span class="pill">AMIE (SL)</span>
+</div>
 </div></header>
 
+<div id="main"></div>
 <section id="about"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">01 / Profile</div><h2>Engineering with a systems mindset.</h2></div>
+  <div class="section-head"><div><div class="kicker">Profile</div><h2>Engineering with a systems mindset.</h2></div>
     <p class="section-intro">My interests span the shop floor and the design desk: understanding how equipment behaves, why processes lose performance, and how better systems can be designed.</p>
   </div>
   <div class="about-grid">
     <div class="panel">
       <p>I am a Manufacturing and Industrial Engineer with a BSc Engineering (Honours) degree in Manufacturing and Industrial Engineering from the University of Peradeniya (GPA 3.50/4.00). I currently work as a Mechanical Engineer at Ceylon Beverage International, supporting production-line reliability, maintenance and operational improvement.</p>
       <p>My project experience includes OEE improvement, PLC-based automation prototypes, digital quality reporting for apparel manufacturing, reverse engineering, additive manufacturing and metal casting. I enjoy combining practical engineering observation with data, CAD and structured problem-solving.</p>
-      <p>This portfolio documents the engineering question behind each project, the approach taken, the tools used and the outputs that can be evidenced.</p>
+      <p>This portfolio documents the engineering question behind each project, the approach taken, the tools used and what came out of it.</p>
     </div>
     <div class="fact-list">
       <div class="fact"><strong>Current focus</strong><span>Maintenance, reliability, filling-line performance and line projects</span></div>
@@ -139,151 +168,184 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">02 / Selected work</div><h2>Engineering projects.</h2></div>
-    <p class="section-intro">Each project is presented as a compact case study: context, engineering objective, approach and deliverable. Details are limited to work and methods recorded in my project history.</p>
-  </div>
-  <div class="project-list">
+<div class="section-head"><div><div class="kicker">Selected work</div><h2>Engineering projects.</h2></div>
+<p class="section-intro">Each project is a short case study covering the context, objective, approach and outcome. Open a project to read the details.</p>
+</div>
+<div class="jump"><a href="#p1">Apparel quality reporting</a><a href="#p2">OEE: tile beading puncher</a><a href="#p3">PLC tank-level prototype</a><a href="#p4">Porcelain former counter</a><a href="#p5">Rubber foot reverse engineering</a><a href="#p6">Aluminium impeller casting</a><a href="#p7">Assistive device Make-A-Thon</a><a href="#p8">CAD and stress analysis</a><a href="#p9">Filling-line reliability</a></div>
+<div class="project-list">
+<article class="project featured" id="p1">
+<div class="p-head"><span class="project-index">Project 01</span><div class="project-type"><strong>Final-year engineering project</strong><span>Jay Jay Mills Lanka, 2025</span></div></div>
+<h3>Digital Transformation of Quality & Operational Reporting in Apparel Manufacturing</h3>
+<p class="project-lead">A data-driven approach to improving visibility of quality performance by moving operational reporting away from fragmented manual data collection and towards structured analysis and visual reporting.</p>
 
-    <article class="project featured">
-      <div class="project-top"><div><div class="project-index">PROJECT 01</div><h3>Digital Transformation of Quality & Operational Reporting in Apparel Manufacturing</h3></div><div class="project-type">Final-year engineering project<br>Jay Jay Mills Lanka · 2025</div></div>
-      <p class="project-lead">A data-driven approach to improving visibility of quality performance by moving operational reporting away from fragmented manual data collection and towards structured analysis and visual reporting.</p>
-      <div class="case-grid">
+<div class="chips"><span class="chip">Python</span><span class="chip">R / RStudio</span><span class="chip">Power BI</span><span class="chip">ANOVA</span><span class="chip">Tukey’s HSD</span><span class="chip">Chi-square</span><span class="chip">Quality KPIs</span><span class="chip">Digital transformation</span></div>
+<details class="study" open><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Context & challenge</h4><p>Quality and rework information was collected and reported through manual operational processes. This made consistent data handling, trend identification and timely performance review more difficult.</p></div>
         <div class="case"><h4>Objective</h4><p>Digitise the reporting workflow and develop a KPI-oriented view of quality performance across apparel production lines and ERP defect categories.</p></div>
         <div class="case"><h4>Approach</h4><p>Worked with three months of daily rework reports from the C8 operation. Organised the data by ERP category and production line, then applied statistical tests to examine patterns and differences.</p></div>
         <div class="case"><h4>Analysis & output</h4><p>Used ANOVA, Tukey’s HSD and Chi-square analysis with Python/R workflows, and developed Power BI dashboards to communicate defect and rework trends for operational review.</p></div>
       </div>
-      <div class="chips"><span class="chip">Python</span><span class="chip">R / RStudio</span><span class="chip">Power BI</span><span class="chip">ANOVA</span><span class="chip">Tukey’s HSD</span><span class="chip">Chi-square</span><span class="chip">Quality KPIs</span><span class="chip">Digital transformation</span></div>
-      <p class="project-note">Research extension: related work was presented at the International Research Conference on Smart Computing and Systems Engineering 2026 under the title “Integrating Statistical Root Cause Analysis and Machine Learning for Proactive Defect Mitigation and Resource Efficiency in Apparel Manufacturing.” Specific machine-learning models and measured impact are not stated here because they are not documented in the project information currently available.</p>
-    </article>
+<p class="project-note">Research extension: related work was presented at the International Research Conference on Smart Computing and Systems Engineering 2026 under the title “Integrating Statistical Root Cause Analysis and Machine Learning for Proactive Defect Mitigation and Resource Efficiency in Apparel Manufacturing.”</p>
+</details>
+</article>
+<article class="project" id="p2">
+<div class="p-head"><span class="project-index">Project 02</span><div class="project-type"><strong>R&D Engineering trainee project</strong><span>Swisstek Aluminium, 2023</span></div></div>
+<h3>OEE Improvement: Tile Beading Puncher</h3>
+<p class="project-lead">A shop-floor improvement study focused on understanding equipment losses and stabilising a tile-beading punching operation through time study, process standardisation and practical corrective actions.</p>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 02</div><h3>OEE Improvement — Tile Beading Puncher</h3></div><div class="project-type">R&D Engineering trainee project<br>Swisstek Aluminium · 2023</div></div>
-      <p class="project-lead">A shop-floor improvement study focused on understanding equipment losses and stabilising a tile-beading punching operation through time study, process standardisation and practical corrective actions.</p>
-      <div class="case-grid">
+<div class="chips"><span class="chip">OEE</span><span class="chip">Time study</span><span class="chip">Process improvement</span><span class="chip">Pneumatics</span><span class="chip">SOP</span><span class="chip">Operator training</span><span class="chip">Quality improvement</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Problem investigation</h4><p>Observed losses were associated with machine adjustments, the absence of a standard operating procedure, operator skill variation and issues linked to the upstream cutting operation.</p></div>
         <div class="case"><h4>Engineering actions</h4><p>Conducted time studies; supported cutting-process standardisation; addressed a pneumatic controller issue; improved lubrication and quality checks; and helped standardise operating practices.</p></div>
         <div class="case"><h4>People & standard work</h4><p>Prepared/updated operating guidance and supported operator training so that the improved method could be repeated more consistently.</p></div>
-        <div class="case"><h4>Engineering outcome</h4><p>Contributed to a substantial OEE improvement by reducing avoidable process and equipment losses. The working CV records improvement from approximately 60% to the 85–90% range.</p></div>
+        <div class="case"><h4>Engineering outcome</h4><p>Contributed to a substantial OEE improvement by reducing avoidable process and equipment losses. The improvement was from approximately 60% to the 85 to 90% range.</p></div>
       </div>
-      <div class="chips"><span class="chip">OEE</span><span class="chip">Time study</span><span class="chip">Process improvement</span><span class="chip">Pneumatics</span><span class="chip">SOP</span><span class="chip">Operator training</span><span class="chip">Quality improvement</span></div>
-      <p class="project-note">The OEE range above follows the current portfolio/CV record. Earlier working notes contain different figures; confirm the final baseline and achieved value against the original production records before publishing a single precise percentage.</p>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 03</div><h3>PLC-Based Floatless Tank-Level Monitoring Prototype</h3></div><div class="project-type">Industrial training project<br>Ansell Lanka · 2024</div></div>
-      <p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank-level monitoring by using a floatless level-control arrangement with Omron components.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p3">
+<div class="p-head"><span class="project-index">Project 03</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
+<h3>PLC-Based Floatless Tank-Level Monitoring Prototype</h3>
+<p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank-level monitoring by using a floatless level-control arrangement with Omron components.</p>
+
+<div class="chips"><span class="chip">Omron</span><span class="chip">Floatless level control</span><span class="chip">PLC</span><span class="chip">Industrial automation</span><span class="chip">Sensors</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Need</h4><p>Manual level checking requires operator attention and can make monitoring less consistent. The prototype explored an electrical control approach for level detection.</p></div>
         <div class="case"><h4>Implementation</h4><p>Designed a floatless level-switch arrangement using Omron level-control components and developed the control logic around the level-monitoring requirement.</p></div>
         <div class="case"><h4>Engineering learning</h4><p>Applied PLC and industrial-control fundamentals, including sensor inputs, control logic, wiring concepts and the relationship between field devices and control hardware.</p></div>
-        <div class="case"><h4>Output</h4><p>A prototype concept for automated level monitoring. The available project notes do not specify a measured reduction in labour, overflow events or operating cost.</p></div>
+        <div class="case"><h4>Output</h4><p>A prototype concept for automated level monitoring.</p></div>
       </div>
-      <div class="chips"><span class="chip">Omron</span><span class="chip">Floatless level control</span><span class="chip">PLC</span><span class="chip">Industrial automation</span><span class="chip">Sensors</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 04</div><h3>Proximity-Sensor Counter for Porcelain Formers</h3></div><div class="project-type">Industrial training project<br>Ansell Lanka · 2024</div></div>
-      <p class="project-lead">A small automation concept developed to replace manual counting of porcelain formers with sensor-based detection and PLC ladder logic.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p4">
+<div class="p-head"><span class="project-index">Project 04</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
+<h3>Proximity-Sensor Counter for Porcelain Formers</h3>
+<p class="project-lead">A small automation concept developed to replace manual counting of porcelain formers with sensor-based detection and PLC ladder logic.</p>
+
+<div class="chips"><span class="chip">Proximity sensor</span><span class="chip">Omron PLC</span><span class="chip">Ladder logic</span><span class="chip">Counter logic</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Problem</h4><p>Manual counting is repetitive and depends on consistent operator attention. A sensor-based method was explored to make the counting process more systematic.</p></div>
         <div class="case"><h4>Solution approach</h4><p>Used a proximity sensor to detect passing formers and developed ladder logic to register the count through the PLC.</p></div>
         <div class="case"><h4>Core engineering</h4><p>Considered sensor positioning and detection, input signals, counter logic and the sequence needed to register individual items.</p></div>
-        <div class="case"><h4>Output</h4><p>A PLC ladder-logic counting prototype. No verified accuracy, throughput or labour-saving percentage is claimed in this portfolio.</p></div>
+        <div class="case"><h4>Output</h4><p>A PLC ladder-logic counting prototype.</p></div>
       </div>
-      <div class="chips"><span class="chip">Proximity sensor</span><span class="chip">Omron PLC</span><span class="chip">Ladder logic</span><span class="chip">Counter logic</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 05</div><h3>Reverse Engineering & Mold Design of a Rubber Foot Component</h3></div><div class="project-type">Reverse engineering project<br>2025</div></div>
-      <p class="project-lead">A digital reconstruction workflow that started with a physical rubber-foot form and translated its geometry into a CAD model and mold/cavity design for prototyping.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p5">
+<div class="p-head"><span class="project-index">Project 05</span><div class="project-type"><strong>Reverse engineering project</strong><span>2025</span></div></div>
+<h3>Reverse Engineering & Mold Design of a Rubber Foot Component</h3>
+<p class="project-lead">A digital reconstruction workflow that started with a physical rubber-foot form and translated its geometry into a CAD model and mold/cavity design for prototyping.</p>
+<div class="gallery "><figure><img src="images/foot-scan-mesh.webp" alt="3D-scanned mesh of a foot shown in CAD software" width="783" height="609" loading="lazy"><figcaption>3D-scanned mesh of the foot</figcaption></figure><figure><img src="images/foot-print-prep.webp" alt="Scanned foot model on a 3D printer build plate in slicer software" width="866" height="607" loading="lazy"><figcaption>Scan model prepared for 3D printing in the slicer</figcaption></figure></div>
+<div class="chips"><span class="chip">EinScan 3D scanning</span><span class="chip">Reverse engineering</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span><span class="chip">Mold design</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Geometry capture</h4><p>Captured the physical form using an EinScan 3D scanner to obtain a digital mesh representing the component’s shape.</p></div>
         <div class="case"><h4>CAD development</h4><p>Used SolidWorks and Fusion 360 to work with the scanned geometry, reconstruct the design and develop the mold/cavity concept.</p></div>
         <div class="case"><h4>Manufacturing consideration</h4><p>Considered the mold as a practical route for producing a rubber component, linking the reverse-engineered geometry to a physical prototyping process.</p></div>
-        <div class="case"><h4>Output</h4><p>A scanned digital model and mold-design work intended to support rubber-part prototyping. Final dimensional tolerances and production validation are not claimed here.</p></div>
+        <div class="case"><h4>Output</h4><p>A scanned digital model and mold-design work intended to support rubber-part prototyping.</p></div>
       </div>
-      <div class="chips"><span class="chip">EinScan 3D scanning</span><span class="chip">Reverse engineering</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span><span class="chip">Mold design</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 06</div><h3>FDM Pattern-Based Aluminium Impeller Casting</h3></div><div class="project-type">Manufacturing project<br>2025</div></div>
-      <p class="project-lead">Explored the integration of additive manufacturing and conventional sand casting by using an FDM 3D-printed pattern to produce an aluminium impeller.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p6">
+<div class="p-head"><span class="project-index">Project 06</span><div class="project-type"><strong>Manufacturing project</strong><span>2025</span></div></div>
+<h3>FDM Pattern-Based Aluminium Impeller Casting</h3>
+<p class="project-lead">Explored the integration of additive manufacturing and conventional sand casting by using an FDM 3D-printed pattern to produce an aluminium impeller.</p>
+<div class="gallery sq"><figure><img src="images/additive-pattern-top.webp" alt="Top view of a 3D-printed impeller pattern with curved vanes" width="787" height="800" loading="lazy"><figcaption>3D-printed impeller pattern, top view</figcaption></figure><figure><img src="images/additive-pattern-back.webp" alt="Back plate and hub of the 3D-printed impeller pattern" width="800" height="793" loading="lazy"><figcaption>Back plate and hub</figcaption></figure><figure><img src="images/additive-pattern-angle.webp" alt="Angled view of the 3D-printed impeller pattern showing the vanes" width="788" height="800" loading="lazy"><figcaption>Angled view of the vanes</figcaption></figure></div>
+<div class="chips"><span class="chip">FDM 3D printing</span><span class="chip">Pattern making</span><span class="chip">Sand casting</span><span class="chip">Aluminium</span><span class="chip">Impeller</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Manufacturing concept</h4><p>Use additive manufacturing to create a physical pattern with the impeller geometry, then use the pattern as part of a sand-casting route.</p></div>
         <div class="case"><h4>Pattern development</h4><p>Prepared the impeller pattern geometry for FDM printing, including the curved vane form and supporting hub/back-plate features.</p></div>
         <div class="case"><h4>Process integration</h4><p>Connected the digital model and printed pattern to the sand-casting process to make an aluminium component.</p></div>
-        <div class="case"><h4>Engineering relevance</h4><p>Demonstrated how additive manufacturing can support pattern production and low-volume metal-part development. No unverified dimensional-accuracy or cost-saving figure is stated.</p></div>
+        <div class="case"><h4>Engineering relevance</h4><p>Demonstrated how additive manufacturing can support pattern production and low-volume metal-part development.</p></div>
       </div>
-      <div class="chips"><span class="chip">FDM 3D printing</span><span class="chip">Pattern making</span><span class="chip">Sand casting</span><span class="chip">Aluminium</span><span class="chip">Impeller</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 07</div><h3>3D-Printed Assistive Medical Device Make-A-Thon</h3></div><div class="project-type">Inter-university event<br>22–24 February 2025</div></div>
-      <p class="project-lead">Participated in the Sri Lanka Inter-University Make-A-Thon on 3D-printed assistive medical devices, involving a silicone-rubber slipper mold made using a 3D-printed mold.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p7">
+<div class="p-head"><span class="project-index">Project 07</span><div class="project-type"><strong>Inter-university event</strong><span>22 to 24 February 2025</span></div></div>
+<h3>3D-Printed Assistive Medical Device Make-A-Thon</h3>
+<p class="project-lead">Participated in the Sri Lanka Inter-University Make-A-Thon on 3D-printed assistive medical devices, involving a silicone-rubber slipper mold made using a 3D-printed mold.</p>
+
+<div class="chips"><span class="chip">Assistive device</span><span class="chip">3D printing</span><span class="chip">Silicone rubber</span><span class="chip">Mold making</span><span class="chip">Team project</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Design challenge</h4><p>Explore additive manufacturing as a way to create tooling for an assistive product concept.</p></div>
         <div class="case"><h4>Approach</h4><p>Used a 3D-printed mold in the development of a silicone-rubber slipper concept.</p></div>
         <div class="case"><h4>Context</h4><p>Inter-university engineering activity held at the University of Kelaniya, with FabLab Shinagawa and the Faculty of Medicine involved.</p></div>
         <div class="case"><h4>Learning</h4><p>Gained project experience connecting digital fabrication, mold-based production and an assistive-device application.</p></div>
       </div>
-      <div class="chips"><span class="chip">Assistive device</span><span class="chip">3D printing</span><span class="chip">Silicone rubber</span><span class="chip">Mold making</span><span class="chip">Team project</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 08</div><h3>CAD Design, Stress Analysis & Factory Layout Support</h3></div><div class="project-type">R&D engineering work<br>Swisstek Aluminium · 2023</div></div>
-      <p class="project-lead">Supported product and factory-engineering tasks through 3D modelling, structural analysis and layout work in an aluminium manufacturing environment.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p8">
+<div class="p-head"><span class="project-index">Project 08</span><div class="project-type"><strong>R&D engineering work</strong><span>Swisstek Aluminium, 2023</span></div></div>
+<h3>CAD Design, Stress Analysis & Factory Layout Support</h3>
+<p class="project-lead">Supported product and factory-engineering tasks through 3D modelling, structural analysis and layout work in an aluminium manufacturing environment.</p>
+
+<div class="chips"><span class="chip">SolidWorks</span><span class="chip">Stress analysis</span><span class="chip">AutoCAD</span><span class="chip">Aluminium extrusion</span><span class="chip">Factory layout</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>3D modelling</h4><p>Created CAD models for aluminium components, including work involving the IP40-40 aluminium extrusion profile and its strength-to-weight considerations.</p></div>
         <div class="case"><h4>Structural assessment</h4><p>Carried out stress-analysis work for racks and storage-related structures to support engineering evaluation.</p></div>
         <div class="case"><h4>Layout work</h4><p>Prepared AutoCAD layouts and considered practical factory requirements, including airflow around warehouse/storage arrangements.</p></div>
         <div class="case"><h4>Tools</h4><p>Used SolidWorks for 3D modelling and analysis-related work, with AutoCAD for layout development.</p></div>
       </div>
-      <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Stress analysis</span><span class="chip">AutoCAD</span><span class="chip">Aluminium extrusion</span><span class="chip">Factory layout</span></div>
-    </article>
 
-    <article class="project">
-      <div class="project-top"><div><div class="project-index">PROJECT 09</div><h3>Filling-Line Reliability & Maintenance Improvement</h3></div><div class="project-type">Ongoing engineering work<br>Ceylon Beverage International</div></div>
-      <p class="project-lead">Current work focused on maintaining production-line performance through structured maintenance, breakdown response, equipment monitoring and improvement activities.</p>
-      <div class="case-grid">
+</details>
+</article>
+<article class="project" id="p9">
+<div class="p-head"><span class="project-index">Project 09</span><div class="project-type"><strong>Ongoing engineering work</strong><span>Ceylon Beverage International</span></div></div>
+<h3>Filling-Line Reliability & Maintenance Improvement</h3>
+<p class="project-lead">Current work focused on maintaining production-line performance through structured maintenance, breakdown response, equipment monitoring and improvement activities.</p>
+<div class="gallery one"><figure><img src="images/khs-training.webp" alt="Engineers giving a thumbs-up in front of a KHS filling line during OEM training" width="1200" height="900" loading="lazy"><figcaption>KHS OEM training on the filling line</figcaption></figure></div>
+<div class="chips"><span class="chip">Mechanical maintenance</span><span class="chip">Reliability</span><span class="chip">Root cause analysis</span><span class="chip">Lean</span><span class="chip">SOP</span><span class="chip">SAP</span><span class="chip">KHS equipment</span></div>
+<details class="study"><summary>Case study details</summary>
+<div class="case-grid">
         <div class="case"><h4>Operational scope</h4><p>Mechanical support for can and bottle filling-line machinery and associated utility systems in a beverage manufacturing environment.</p></div>
         <div class="case"><h4>Maintenance approach</h4><p>Carry out preventive and breakdown maintenance, troubleshoot equipment faults and support root-cause-based corrective actions to reduce unplanned downtime.</p></div>
         <div class="case"><h4>Improvement work</h4><p>Contribute to Lean activities, SOP standardisation and preventive-maintenance routines, while supporting new-line installation activities.</p></div>
         <div class="case"><h4>Systems & exposure</h4><p>Track machine performance and maintenance information, support spare-parts control through SAP, and apply learning from KHS OEM training across beverage-line equipment.</p></div>
       </div>
-      <div class="chips"><span class="chip">Mechanical maintenance</span><span class="chip">Reliability</span><span class="chip">Root cause analysis</span><span class="chip">Lean</span><span class="chip">SOP</span><span class="chip">SAP</span><span class="chip">KHS equipment</span></div>
-    </article>
 
-  </div>
+</details>
+</article>
+</div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">03 / Professional journey</div><h2>Industry experience.</h2></div>
+  <div class="section-head"><div><div class="kicker">Professional journey</div><h2>Industry experience.</h2></div>
     <p class="section-intro">A progression through aluminium manufacturing, healthcare manufacturing and beverage production.</p>
   </div>
   <div class="timeline">
-    <article class="timeline-item"><div class="date">Oct 2025 — Present</div><div><h3>Mechanical Engineer</h3><div class="org">Ceylon Beverage International (Pvt) Ltd · Horana</div><ul>
+    <article class="timeline-item"><div class="date">Oct 2025 to Present</div><div><h3>Mechanical Engineer</h3><div class="org">Ceylon Beverage International (Pvt) Ltd, Horana</div><ul>
       <li>Execute preventive and breakdown maintenance on production-line machinery and utility systems.</li>
       <li>Troubleshoot equipment issues and support root-cause-based corrective actions to minimise unplanned downtime.</li>
       <li>Monitor machine performance and maintenance information; support spare-parts inventory and procurement through SAP.</li>
       <li>Contribute to Lean projects, SOP standardisation, preventive-maintenance improvements and new-line installation support.</li>
       <li>Completed OEM training on KHS beverage-line equipment, including Innopro, Innofill, Innopas, Innocheck, Innopack and Innopal systems.</li>
     </ul></div></article>
-    <article class="timeline-item"><div class="date">Jul — Oct 2024</div><div><h3>Trainee Manufacturing & Industrial Engineer</h3><div class="org">Ansell Lanka (Pvt) Ltd · Biyagama</div><ul>
+    <article class="timeline-item"><div class="date">Jul to Oct 2024</div><div><h3>Trainee Manufacturing & Industrial Engineer</h3><div class="org">Ansell Lanka (Pvt) Ltd, Biyagama</div><ul>
       <li>Developed PLC-based floatless level-monitoring and proximity-sensor counting prototypes.</li>
       <li>Gained practical exposure to pumps, valves, RTDs, temperature controllers and industrial automation components.</li>
       <li>Participated in preventive-maintenance activities and Ansell Production System routines.</li>
     </ul></div></article>
-    <article class="timeline-item"><div class="date">Jul — Oct 2023</div><div><h3>Trainee Research & Development Engineer</h3><div class="org">Swisstek Aluminium Limited</div><ul>
+    <article class="timeline-item"><div class="date">Jul to Oct 2023</div><div><h3>Trainee Research & Development Engineer</h3><div class="org">Swisstek Aluminium Limited</div><ul>
       <li>Contributed to OEE and process-improvement activities through time studies, workflow review and setup optimisation.</li>
       <li>Created 3D CAD models for aluminium components and supported stress-analysis and factory-layout tasks.</li>
       <li>Supported SOP development and operator training to help sustain process improvements.</li>
     </ul></div></article>
   </div>
 </div></section>
-
 <section id="skills"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">04 / Technical toolkit</div><h2>Capabilities & tools.</h2></div>
+  <div class="section-head"><div><div class="kicker">Technical toolkit</div><h2>Capabilities & tools.</h2></div>
     <p class="section-intro">Grouped by the engineering work they support rather than as a long software list.</p>
   </div>
   <div class="two-col">
@@ -295,39 +357,38 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
     <div class="skill"><h3>Project & operations tools</h3><p>SAP, Microsoft Project, Primavera P6 and project-management fundamentals.</p></div>
   </div>
 </div></section>
-
 <section id="education"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">05 / Education & development</div><h2>Academic foundation.</h2></div></div>
+  <div class="section-head"><div><div class="kicker">Education & development</div><h2>Academic foundation.</h2></div></div>
   <div class="timeline">
-    <article class="timeline-item"><div class="date">Completed</div><div><h3>BSc Engineering (Honours) — Manufacturing & Industrial Engineering</h3><div class="org">University of Peradeniya · Faculty of Engineering</div><p style="margin:8px 0 0;color:var(--muted)">Second Class Upper Division · GPA 3.50/4.00</p></div></article>
+    <article class="timeline-item"><div class="date">Mar 2021 to Aug 2025</div><div><h3>BSc Engineering (Honours), Manufacturing & Industrial Engineering</h3><div class="org">University of Peradeniya, Faculty of Engineering</div><p style="margin:8px 0 0;color:var(--muted)">Second Class Upper Division, GPA 3.50/4.00</p></div></article>
   </div>
   <h3 style="margin:30px 0 14px">Selected professional learning</h3>
   <div class="certs">
-    <div class="cert">Designing, Maintaining & Troubleshooting Automated Systems Based on PLCs<small>University of Moratuwa · 2026</small></div>
-    <div class="cert">Operations Foundations: Total Productive Maintenance<small>LinkedIn Learning · 2026</small></div>
-    <div class="cert">Certified Associate in Project Management (CAPM)®<small>LinkedIn Learning · 2025</small></div>
-    <div class="cert">Introduction to PLC and Industrial Automation<small>LinkedIn Learning · 2025</small></div>
-    <div class="cert">Learning SCADA: Collect, Analyze & Visualize Data<small>LinkedIn Learning · 2025</small></div>
-    <div class="cert">Lean Six Sigma Yellow Belt<small>The Lean Six Sigma Company · 2024</small></div>
-    <div class="cert">Root Cause Analysis<small>Udemy · 2024</small></div>
-    <div class="cert">ISO 14001: Environmental Management Systems<small>Udemy · 2024</small></div>
+    <div class="cert">Designing, Maintaining & Troubleshooting Automated Systems Based on PLCs<small>University of Moratuwa, 2026</small></div>
+    <div class="cert">Operations Foundations: Total Productive Maintenance<small>LinkedIn Learning, 2026</small></div>
+    <div class="cert">Certified Associate in Project Management (CAPM)®<small>LinkedIn Learning, 2025</small></div>
+    <div class="cert">Introduction to PLC and Industrial Automation<small>LinkedIn Learning, 2025</small></div>
+    <div class="cert">Learning SCADA: Collect, Analyze & Visualize Data<small>LinkedIn Learning, 2025</small></div>
+    <div class="cert">Lean Six Sigma Yellow Belt<small>The Lean Six Sigma Company, 2024</small></div>
+    <div class="cert">Root Cause Analysis<small>Udemy, 2024</small></div>
+    <div class="cert">ISO 14001: Environmental Management Systems<small>Udemy, 2024</small></div>
   </div>
+  <details class="more"><summary>Show 10 more certifications</summary><div class="certs"><div class="cert">Learning SAP Production Planning<small>LinkedIn Learning, 2025</small></div><div class="cert">Operational Excellence Foundations<small>LinkedIn Learning, 2025</small></div><div class="cert">Lean Six Sigma White Belt<small>Six Sigma Online and Aveta Business Institute, 2024</small></div><div class="cert">Additive Manufacturing<small>The Open University, 2024</small></div><div class="cert">BUS607: Data-Driven Decision-Making<small>Saylor Academy, 2024</small></div><div class="cert">Professional Diploma in Business Project Management<small>Udemy, 2024</small></div><div class="cert">SOLIDWORKS: Turn 2D Sketches Into 3D Models<small>Tutorialspoint, 2024</small></div><div class="cert">Sustainable Supply Chain & Supply Chain Agility<small>Udemy, 2024</small></div><div class="cert">Transport and Sustainability<small>The Open University, 2024</small></div><div class="cert">Siemens Mobility Operations Industrial Engineer Job Simulation<small>Forage, 2024</small></div></div></details>
 </div></section>
-
 <section id="contact"><div class="wrap">
   <div class="contact">
-    <div class="kicker" style="color:#8ce0d0">06 / Contact</div>
+    <div class="kicker" style="color:#8ce0d0">Contact</div>
     <h2>Let’s talk engineering.</h2>
     <p>Open to connecting on manufacturing engineering, maintenance and reliability, industrial automation, process improvement and product-development opportunities.</p>
     <div class="hero-bottom">
       <a class="btn primary" href="mailto:thambara04@gmail.com">thambara04@gmail.com</a>
       <a class="btn" href="tel:+94763934905">076 393 4905</a>
-      <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/thambaradahanayaka" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/thambaradahanayaka" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">© <span id="year">2026</span> Thambara Dahanayaka · Sri Lanka</div></footer>
+<footer><div class="wrap">© 2026 Thambara Dahanayaka. Galle, Sri Lanka.</div></footer>
 </body>
 </html>
