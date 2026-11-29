@@ -61,6 +61,9 @@ details{margin-top:14px}summary{cursor:pointer;color:var(--accent);font-weight:6
 .shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .shots figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 @media(max-width:760px){.card.wide{grid-template-columns:1fr}}
+.card.stack{grid-template-columns:1fr}
+.shots.three{grid-template-columns:repeat(3,1fr)}
+.shots.three img{aspect-ratio:1/1}
 footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.me{order:-1;width:160px;height:160px;justify-self:start}}
 @media(max-width:640px){.job{grid-template-columns:1fr}header{padding-top:44px}}
@@ -130,12 +133,19 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 <div class="yr">May 2025 · Reverse engineering project</div><h3>Digital Reconstruction &amp; Mold Design of a Rubber Foot</h3>
 <p>Captured complex geometry with EinScan 3D scanning, modelled the part and its mold in SolidWorks and Fusion 360 with manufacturability in mind, and designed a functional rubber mold for prototyping.</p>
 <div class="chips"><span class="chip">3D scanning</span><span class="chip">Mold design</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span></div></div></div>
+<div class="card wide stack">
+<div class="shots three">
+<figure><img src="images/additive-pattern-top.webp" alt="Top view of a 3D-printed impeller pattern with curved vanes" loading="lazy"><figcaption>3D-printed impeller pattern, top view</figcaption></figure>
+<figure><img src="images/additive-pattern-back.webp" alt="Back plate and hub of the 3D-printed impeller pattern" loading="lazy"><figcaption>Back plate and hub</figcaption></figure>
+<figure><img src="images/additive-pattern-angle.webp" alt="Angled view of the 3D-printed impeller pattern showing the vanes" loading="lazy"><figcaption>Angled view of the vanes</figcaption></figure>
+</div>
+<div>
+<div class="yr">Feb – Apr 2025 · Project</div><h3>Additive &amp; Casting Integration for Aluminium</h3>
+<p>Combined FDM 3D-printed patterns with sand casting to make aluminium parts, compared dimensional accuracy with conventional patterns, and showed a cost- and time-efficient route for low-volume prototyping.</p>
+<div class="chips"><span class="chip">3D printing</span><span class="chip">Casting</span><span class="chip">SolidWorks</span></div></div></div>
 <div class="card"><div class="yr">2025 · Group project</div><h3>Quality Defects Across Apparel Production Stages</h3>
 <p>Digitised manual quality tracking into a data-driven system. Used ANOVA, Tukey’s HSD and Chi-Square tests in Python to find defect-prone styles and operations, and built live Power BI dashboards for defect and rework trends.</p>
 <div class="chips"><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Statistics</span></div></div>
-<div class="card"><div class="yr">Feb – Apr 2025 · Project</div><h3>Additive &amp; Casting Integration for Aluminium</h3>
-<p>Combined FDM 3D-printed patterns with sand casting to make aluminium parts, compared dimensional accuracy with conventional patterns, and showed a cost- and time-efficient route for low-volume prototyping.</p>
-<div class="chips"><span class="chip">3D printing</span><span class="chip">Casting</span><span class="chip">SolidWorks</span></div></div>
 <div class="card"><div class="yr">2024 · Ansell Lanka</div><h3>PLC Automation Prototypes</h3>
 <p>A floatless level switch and a proximity-sensor counting system, both programmed in ladder logic on Omron hardware to replace manual monitoring and counting.</p>
 <div class="chips"><span class="chip">Omron PLC</span><span class="chip">Ladder logic</span><span class="chip">Sensors</span></div></div>
