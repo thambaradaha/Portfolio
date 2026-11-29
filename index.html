@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#101a22">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thambara Dahanayaka | Engineering Portfolio">
-<meta property="og:description" content="Selected engineering projects in manufacturing, automation, product development and data-driven improvement.">
+<meta property="og:description" content="Selected engineering projects in manufacturing, automation, product development and data driven improvement.">
 <link rel="icon" href="images/profile.webp">
 <title>Thambara Dahanayaka | Engineering Portfolio</title>
 <style>
@@ -73,6 +73,12 @@ h3{font-size:clamp(19px,2.6vw,22px);line-height:1.25;letter-spacing:-.02em;margi
 .gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}
 .gallery.sq img{aspect-ratio:1}
 .gallery figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px}
+.feature figure{margin:0}
+.feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.feature figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.feature-text h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.feature-text p{margin:0;color:var(--body)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
 .study{margin-top:14px;border-top:1px solid var(--line)}
@@ -102,7 +108,7 @@ h3{font-size:clamp(19px,2.6vw,22px);line-height:1.25;letter-spacing:-.02em;margi
 .contact a{color:#8ce0d0}.contact .btn{color:#17232b;background:#fff;border-color:#fff}
 .contact .btn.primary{background:#2dd4bf;border-color:#2dd4bf;color:#04211d}
 footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}.feature{grid-template-columns:1fr}}
 @media(max-width:760px){
  .hero-grid{grid-template-columns:1fr}.portrait{order:-1;width:150px}
  .section-head{display:block}.section-intro{margin-top:12px}
@@ -154,12 +160,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
   </div>
   <div class="about-grid">
     <div class="panel">
-      <p>I am a Manufacturing and Industrial Engineer with a BSc Engineering (Honours) degree in Manufacturing and Industrial Engineering from the University of Peradeniya (GPA 3.50/4.00). I currently work as a Mechanical Engineer at Ceylon Beverage International, supporting production-line reliability, maintenance and operational improvement.</p>
-      <p>My project experience includes OEE improvement, PLC-based automation prototypes, digital quality reporting for apparel manufacturing, reverse engineering, additive manufacturing and metal casting. I enjoy combining practical engineering observation with data, CAD and structured problem-solving.</p>
+      <p>I am a Manufacturing and Industrial Engineer with a BSc Engineering (Honours) degree in Manufacturing and Industrial Engineering from the University of Peradeniya (GPA 3.50/4.00). I currently work as a Mechanical Engineer at Ceylon Beverage International, supporting production line reliability, maintenance and operational improvement.</p>
+      <p>My project experience includes OEE improvement, PLC based automation prototypes, digital quality reporting for apparel manufacturing, reverse engineering, additive manufacturing and metal casting. I enjoy combining practical engineering observation with data, CAD and structured problem solving.</p>
       <p>This portfolio documents the engineering question behind each project, the approach taken, the tools used and what came out of it.</p>
     </div>
     <div class="fact-list">
-      <div class="fact"><strong>Current focus</strong><span>Maintenance, reliability, filling-line performance and line projects</span></div>
+      <div class="fact"><strong>Current focus</strong><span>Maintenance, reliability, filling line performance and line projects</span></div>
       <div class="fact"><strong>Engineering methods</strong><span>Root cause analysis, time study, OEE, statistical analysis and standardisation</span></div>
       <div class="fact"><strong>Digital & technical tools</strong><span>Python, R, Power BI, PLC ladder logic, SolidWorks, Fusion 360 and AutoCAD</span></div>
       <div class="fact"><strong>Professional interests</strong><span>Production engineering, automation, product development and continuous improvement</span></div>
@@ -169,22 +175,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 
 <section id="projects"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Selected work</div><h2>Engineering projects.</h2></div>
-<p class="section-intro">Each project is a short case study covering the context, objective, approach and outcome. Open a project to read the details.</p>
+
 </div>
-<div class="jump"><a href="#p1">Apparel quality reporting</a><a href="#p2">OEE: tile beading puncher</a><a href="#p3">PLC tank-level prototype</a><a href="#p4">Porcelain former counter</a><a href="#p5">Rubber foot reverse engineering</a><a href="#p6">Aluminium impeller casting</a><a href="#p7">Assistive device Make-A-Thon</a><a href="#p8">CAD and stress analysis</a><a href="#p9">Filling-line reliability</a></div>
+<div class="jump"><a href="#p1">Apparel quality reporting</a><a href="#p2">OEE: tile beading puncher</a><a href="#p3">PLC tank level prototype</a><a href="#p4">Porcelain former counter</a><a href="#p5">Rubber foot reverse engineering</a><a href="#p6">Aluminium impeller casting</a><a href="#p7">Assistive device Makeathon</a><a href="#p8">CAD and stress analysis</a><a href="#p9">Filling line reliability</a></div>
 <div class="project-list">
 <article class="project featured" id="p1">
-<div class="p-head"><span class="project-index">Project 01</span><div class="project-type"><strong>Final-year engineering project</strong><span>Jay Jay Mills Lanka, 2025</span></div></div>
+<div class="p-head"><span class="project-index">Project 01</span><div class="project-type"><strong>Final year engineering project</strong><span>Jay Jay Mills Lanka, 2025</span></div></div>
 <h3>Digital Transformation of Quality & Operational Reporting in Apparel Manufacturing</h3>
-<p class="project-lead">A data-driven approach to improving visibility of quality performance by moving operational reporting away from fragmented manual data collection and towards structured analysis and visual reporting.</p>
+<p class="project-lead">A data driven approach to improving visibility of quality performance by moving operational reporting away from fragmented manual data collection and towards structured analysis and visual reporting.</p>
 
-<div class="chips"><span class="chip">Python</span><span class="chip">R / RStudio</span><span class="chip">Power BI</span><span class="chip">ANOVA</span><span class="chip">Tukey’s HSD</span><span class="chip">Chi-square</span><span class="chip">Quality KPIs</span><span class="chip">Digital transformation</span></div>
+<div class="chips"><span class="chip">Python</span><span class="chip">R / RStudio</span><span class="chip">Power BI</span><span class="chip">ANOVA</span><span class="chip">Tukey’s HSD</span><span class="chip">Chi square</span><span class="chip">Quality KPIs</span><span class="chip">Digital transformation</span></div>
 <details class="study" open><summary>Case study details</summary>
 <div class="case-grid">
         <div class="case"><h4>Context & challenge</h4><p>Quality and rework information was collected and reported through manual operational processes. This made consistent data handling, trend identification and timely performance review more difficult.</p></div>
-        <div class="case"><h4>Objective</h4><p>Digitise the reporting workflow and develop a KPI-oriented view of quality performance across apparel production lines and ERP defect categories.</p></div>
+        <div class="case"><h4>Objective</h4><p>Digitise the reporting workflow and develop a KPI oriented view of quality performance across apparel production lines and ERP defect categories.</p></div>
         <div class="case"><h4>Approach</h4><p>Worked with three months of daily rework reports from the C8 operation. Organised the data by ERP category and production line, then applied statistical tests to examine patterns and differences.</p></div>
-        <div class="case"><h4>Analysis & output</h4><p>Used ANOVA, Tukey’s HSD and Chi-square analysis with Python/R workflows, and developed Power BI dashboards to communicate defect and rework trends for operational review.</p></div>
+        <div class="case"><h4>Analysis & output</h4><p>Used ANOVA, Tukey’s HSD and Chi square analysis with Python/R workflows, and developed Power BI dashboards to communicate defect and rework trends for operational review.</p></div>
       </div>
 <p class="project-note">Research extension: related work was presented at the International Research Conference on Smart Computing and Systems Engineering 2026 under the title “Integrating Statistical Root Cause Analysis and Machine Learning for Proactive Defect Mitigation and Resource Efficiency in Apparel Manufacturing.”</p>
 </details>
@@ -192,13 +198,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 <article class="project" id="p2">
 <div class="p-head"><span class="project-index">Project 02</span><div class="project-type"><strong>R&D Engineering trainee project</strong><span>Swisstek Aluminium, 2023</span></div></div>
 <h3>OEE Improvement: Tile Beading Puncher</h3>
-<p class="project-lead">A shop-floor improvement study focused on understanding equipment losses and stabilising a tile-beading punching operation through time study, process standardisation and practical corrective actions.</p>
+<p class="project-lead">A shop floor improvement study focused on understanding equipment losses and stabilising a tile beading punching operation through time study, process standardisation and practical corrective actions.</p>
 
 <div class="chips"><span class="chip">OEE</span><span class="chip">Time study</span><span class="chip">Process improvement</span><span class="chip">Pneumatics</span><span class="chip">SOP</span><span class="chip">Operator training</span><span class="chip">Quality improvement</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
         <div class="case"><h4>Problem investigation</h4><p>Observed losses were associated with machine adjustments, the absence of a standard operating procedure, operator skill variation and issues linked to the upstream cutting operation.</p></div>
-        <div class="case"><h4>Engineering actions</h4><p>Conducted time studies; supported cutting-process standardisation; addressed a pneumatic controller issue; improved lubrication and quality checks; and helped standardise operating practices.</p></div>
+        <div class="case"><h4>Engineering actions</h4><p>Conducted time studies; supported cutting process standardisation; addressed a pneumatic controller issue; improved lubrication and quality checks; and helped standardise operating practices.</p></div>
         <div class="case"><h4>People & standard work</h4><p>Prepared/updated operating guidance and supported operator training so that the improved method could be repeated more consistently.</p></div>
         <div class="case"><h4>Engineering outcome</h4><p>Contributed to a substantial OEE improvement by reducing avoidable process and equipment losses. The improvement was from approximately 60% to the 85 to 90% range.</p></div>
       </div>
@@ -207,15 +213,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 </article>
 <article class="project" id="p3">
 <div class="p-head"><span class="project-index">Project 03</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
-<h3>PLC-Based Floatless Tank-Level Monitoring Prototype</h3>
-<p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank-level monitoring by using a floatless level-control arrangement with Omron components.</p>
+<h3>PLC Based Floatless Tank Level Monitoring Prototype</h3>
+<p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank level monitoring by using a floatless level control arrangement with Omron components.</p>
 
 <div class="chips"><span class="chip">Omron</span><span class="chip">Floatless level control</span><span class="chip">PLC</span><span class="chip">Industrial automation</span><span class="chip">Sensors</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
         <div class="case"><h4>Need</h4><p>Manual level checking requires operator attention and can make monitoring less consistent. The prototype explored an electrical control approach for level detection.</p></div>
-        <div class="case"><h4>Implementation</h4><p>Designed a floatless level-switch arrangement using Omron level-control components and developed the control logic around the level-monitoring requirement.</p></div>
-        <div class="case"><h4>Engineering learning</h4><p>Applied PLC and industrial-control fundamentals, including sensor inputs, control logic, wiring concepts and the relationship between field devices and control hardware.</p></div>
+        <div class="case"><h4>Implementation</h4><p>Designed a floatless level switch arrangement using Omron level control components and developed the control logic around the level monitoring requirement.</p></div>
+        <div class="case"><h4>Engineering learning</h4><p>Applied PLC and industrial control fundamentals, including sensor inputs, control logic, wiring concepts and the relationship between field devices and control hardware.</p></div>
         <div class="case"><h4>Output</h4><p>A prototype concept for automated level monitoring.</p></div>
       </div>
 
@@ -223,16 +229,16 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 </article>
 <article class="project" id="p4">
 <div class="p-head"><span class="project-index">Project 04</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
-<h3>Proximity-Sensor Counter for Porcelain Formers</h3>
-<p class="project-lead">A small automation concept developed to replace manual counting of porcelain formers with sensor-based detection and PLC ladder logic.</p>
+<h3>Proximity Sensor Counter for Porcelain Formers</h3>
+<p class="project-lead">A small automation concept developed to replace manual counting of porcelain formers with sensor based detection and PLC ladder logic.</p>
 
 <div class="chips"><span class="chip">Proximity sensor</span><span class="chip">Omron PLC</span><span class="chip">Ladder logic</span><span class="chip">Counter logic</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
-        <div class="case"><h4>Problem</h4><p>Manual counting is repetitive and depends on consistent operator attention. A sensor-based method was explored to make the counting process more systematic.</p></div>
+        <div class="case"><h4>Problem</h4><p>Manual counting is repetitive and depends on consistent operator attention. A sensor based method was explored to make the counting process more systematic.</p></div>
         <div class="case"><h4>Solution approach</h4><p>Used a proximity sensor to detect passing formers and developed ladder logic to register the count through the PLC.</p></div>
         <div class="case"><h4>Core engineering</h4><p>Considered sensor positioning and detection, input signals, counter logic and the sequence needed to register individual items.</p></div>
-        <div class="case"><h4>Output</h4><p>A PLC ladder-logic counting prototype.</p></div>
+        <div class="case"><h4>Output</h4><p>A PLC ladder logic counting prototype.</p></div>
       </div>
 
 </details>
@@ -240,47 +246,47 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 <article class="project" id="p5">
 <div class="p-head"><span class="project-index">Project 05</span><div class="project-type"><strong>Reverse engineering project</strong><span>2025</span></div></div>
 <h3>Reverse Engineering & Mold Design of a Rubber Foot Component</h3>
-<p class="project-lead">A digital reconstruction workflow that started with a physical rubber-foot form and translated its geometry into a CAD model and mold/cavity design for prototyping.</p>
-<div class="gallery "><figure><img src="images/foot-scan-mesh.webp" alt="3D-scanned mesh of a foot shown in CAD software" width="783" height="609" loading="lazy"><figcaption>3D-scanned mesh of the foot</figcaption></figure><figure><img src="images/foot-print-prep.webp" alt="Scanned foot model on a 3D printer build plate in slicer software" width="866" height="607" loading="lazy"><figcaption>Scan model prepared for 3D printing in the slicer</figcaption></figure></div>
+<p class="project-lead">A digital reconstruction workflow that started with a physical rubber foot form and translated its geometry into a CAD model and mold/cavity design for prototyping.</p>
+<div class="gallery "><figure><img src="images/foot-scan-mesh.webp" alt="3D scanned mesh of a foot shown in CAD software" width="783" height="609" loading="lazy"><figcaption>3D scanned mesh of the foot</figcaption></figure><figure><img src="images/foot-print-prep.webp" alt="Scanned foot model on a 3D printer build plate in slicer software" width="866" height="607" loading="lazy"><figcaption>Scan model prepared for 3D printing in the slicer</figcaption></figure></div>
 <div class="chips"><span class="chip">EinScan 3D scanning</span><span class="chip">Reverse engineering</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span><span class="chip">Mold design</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
         <div class="case"><h4>Geometry capture</h4><p>Captured the physical form using an EinScan 3D scanner to obtain a digital mesh representing the component’s shape.</p></div>
         <div class="case"><h4>CAD development</h4><p>Used SolidWorks and Fusion 360 to work with the scanned geometry, reconstruct the design and develop the mold/cavity concept.</p></div>
-        <div class="case"><h4>Manufacturing consideration</h4><p>Considered the mold as a practical route for producing a rubber component, linking the reverse-engineered geometry to a physical prototyping process.</p></div>
-        <div class="case"><h4>Output</h4><p>A scanned digital model and mold-design work intended to support rubber-part prototyping.</p></div>
+        <div class="case"><h4>Manufacturing consideration</h4><p>Considered the mold as a practical route for producing a rubber component, linking the reverse engineered geometry to a physical prototyping process.</p></div>
+        <div class="case"><h4>Output</h4><p>A scanned digital model and mold design work intended to support rubber part prototyping.</p></div>
       </div>
 
 </details>
 </article>
 <article class="project" id="p6">
 <div class="p-head"><span class="project-index">Project 06</span><div class="project-type"><strong>Manufacturing project</strong><span>2025</span></div></div>
-<h3>FDM Pattern-Based Aluminium Impeller Casting</h3>
-<p class="project-lead">Explored the integration of additive manufacturing and conventional sand casting by using an FDM 3D-printed pattern to produce an aluminium impeller.</p>
-<div class="gallery sq"><figure><img src="images/additive-pattern-top.webp" alt="Top view of a 3D-printed impeller pattern with curved vanes" width="787" height="800" loading="lazy"><figcaption>3D-printed impeller pattern, top view</figcaption></figure><figure><img src="images/additive-pattern-back.webp" alt="Back plate and hub of the 3D-printed impeller pattern" width="800" height="793" loading="lazy"><figcaption>Back plate and hub</figcaption></figure><figure><img src="images/additive-pattern-angle.webp" alt="Angled view of the 3D-printed impeller pattern showing the vanes" width="788" height="800" loading="lazy"><figcaption>Angled view of the vanes</figcaption></figure></div>
+<h3>FDM Pattern Based Aluminium Impeller Casting</h3>
+<p class="project-lead">Explored the integration of additive manufacturing and conventional sand casting by using an FDM 3D printed pattern to produce an aluminium impeller.</p>
+<div class="gallery sq"><figure><img src="images/additive-pattern-top.webp" alt="Top view of a 3D printed impeller pattern with curved vanes" width="787" height="800" loading="lazy"><figcaption>3D printed impeller pattern, top view</figcaption></figure><figure><img src="images/additive-pattern-back.webp" alt="Back plate and hub of the 3D printed impeller pattern" width="800" height="793" loading="lazy"><figcaption>Back plate and hub</figcaption></figure><figure><img src="images/additive-pattern-angle.webp" alt="Angled view of the 3D printed impeller pattern showing the vanes" width="788" height="800" loading="lazy"><figcaption>Angled view of the vanes</figcaption></figure></div>
 <div class="chips"><span class="chip">FDM 3D printing</span><span class="chip">Pattern making</span><span class="chip">Sand casting</span><span class="chip">Aluminium</span><span class="chip">Impeller</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
-        <div class="case"><h4>Manufacturing concept</h4><p>Use additive manufacturing to create a physical pattern with the impeller geometry, then use the pattern as part of a sand-casting route.</p></div>
-        <div class="case"><h4>Pattern development</h4><p>Prepared the impeller pattern geometry for FDM printing, including the curved vane form and supporting hub/back-plate features.</p></div>
-        <div class="case"><h4>Process integration</h4><p>Connected the digital model and printed pattern to the sand-casting process to make an aluminium component.</p></div>
-        <div class="case"><h4>Engineering relevance</h4><p>Demonstrated how additive manufacturing can support pattern production and low-volume metal-part development.</p></div>
+        <div class="case"><h4>Manufacturing concept</h4><p>Use additive manufacturing to create a physical pattern with the impeller geometry, then use the pattern as part of a sand casting route.</p></div>
+        <div class="case"><h4>Pattern development</h4><p>Prepared the impeller pattern geometry for FDM printing, including the curved vane form and supporting hub/back plate features.</p></div>
+        <div class="case"><h4>Process integration</h4><p>Connected the digital model and printed pattern to the sand casting process to make an aluminium component.</p></div>
+        <div class="case"><h4>Engineering relevance</h4><p>Demonstrated how additive manufacturing can support pattern production and low volume metal part development.</p></div>
       </div>
 
 </details>
 </article>
 <article class="project" id="p7">
-<div class="p-head"><span class="project-index">Project 07</span><div class="project-type"><strong>Inter-university event</strong><span>22 to 24 February 2025</span></div></div>
-<h3>3D-Printed Assistive Medical Device Make-A-Thon</h3>
-<p class="project-lead">Participated in the Sri Lanka Inter-University Make-A-Thon on 3D-printed assistive medical devices, involving a silicone-rubber slipper mold made using a 3D-printed mold.</p>
+<div class="p-head"><span class="project-index">Project 07</span><div class="project-type"><strong>Inter university event</strong><span>22 to 24 February 2025</span></div></div>
+<h3>3D Printed Assistive Medical Device Makeathon</h3>
+<p class="project-lead">Participated in the Sri Lanka Inter University Makeathon on 3D printed assistive medical devices, involving a silicone rubber slipper mold made using a 3D printed mold.</p>
 
 <div class="chips"><span class="chip">Assistive device</span><span class="chip">3D printing</span><span class="chip">Silicone rubber</span><span class="chip">Mold making</span><span class="chip">Team project</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
         <div class="case"><h4>Design challenge</h4><p>Explore additive manufacturing as a way to create tooling for an assistive product concept.</p></div>
-        <div class="case"><h4>Approach</h4><p>Used a 3D-printed mold in the development of a silicone-rubber slipper concept.</p></div>
-        <div class="case"><h4>Context</h4><p>Inter-university engineering activity held at the University of Kelaniya, with FabLab Shinagawa and the Faculty of Medicine involved.</p></div>
-        <div class="case"><h4>Learning</h4><p>Gained project experience connecting digital fabrication, mold-based production and an assistive-device application.</p></div>
+        <div class="case"><h4>Approach</h4><p>Used a 3D printed mold in the development of a silicone rubber slipper concept.</p></div>
+        <div class="case"><h4>Context</h4><p>Inter university engineering activity held at the University of Kelaniya, with FabLab Shinagawa and the Faculty of Medicine involved.</p></div>
+        <div class="case"><h4>Learning</h4><p>Gained project experience connecting digital fabrication, mold based production and an assistive device application.</p></div>
       </div>
 
 </details>
@@ -288,31 +294,31 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 <article class="project" id="p8">
 <div class="p-head"><span class="project-index">Project 08</span><div class="project-type"><strong>R&D engineering work</strong><span>Swisstek Aluminium, 2023</span></div></div>
 <h3>CAD Design, Stress Analysis & Factory Layout Support</h3>
-<p class="project-lead">Supported product and factory-engineering tasks through 3D modelling, structural analysis and layout work in an aluminium manufacturing environment.</p>
+<p class="project-lead">Supported product and factory engineering tasks through 3D modelling, structural analysis and layout work in an aluminium manufacturing environment.</p>
 
 <div class="chips"><span class="chip">SolidWorks</span><span class="chip">Stress analysis</span><span class="chip">AutoCAD</span><span class="chip">Aluminium extrusion</span><span class="chip">Factory layout</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
-        <div class="case"><h4>3D modelling</h4><p>Created CAD models for aluminium components, including work involving the IP40-40 aluminium extrusion profile and its strength-to-weight considerations.</p></div>
-        <div class="case"><h4>Structural assessment</h4><p>Carried out stress-analysis work for racks and storage-related structures to support engineering evaluation.</p></div>
+        <div class="case"><h4>3D modelling</h4><p>Created CAD models for aluminium components, including work involving the IP40-40 aluminium extrusion profile and its strength to weight considerations.</p></div>
+        <div class="case"><h4>Structural assessment</h4><p>Carried out stress analysis work for racks and storage related structures to support engineering evaluation.</p></div>
         <div class="case"><h4>Layout work</h4><p>Prepared AutoCAD layouts and considered practical factory requirements, including airflow around warehouse/storage arrangements.</p></div>
-        <div class="case"><h4>Tools</h4><p>Used SolidWorks for 3D modelling and analysis-related work, with AutoCAD for layout development.</p></div>
+        <div class="case"><h4>Tools</h4><p>Used SolidWorks for 3D modelling and analysis related work, with AutoCAD for layout development.</p></div>
       </div>
 
 </details>
 </article>
 <article class="project" id="p9">
 <div class="p-head"><span class="project-index">Project 09</span><div class="project-type"><strong>Ongoing engineering work</strong><span>Ceylon Beverage International</span></div></div>
-<h3>Filling-Line Reliability & Maintenance Improvement</h3>
-<p class="project-lead">Current work focused on maintaining production-line performance through structured maintenance, breakdown response, equipment monitoring and improvement activities.</p>
-<div class="gallery one"><figure><img src="images/khs-training.webp" alt="Engineers giving a thumbs-up in front of a KHS filling line during OEM training" width="1200" height="900" loading="lazy"><figcaption>KHS OEM training on the filling line</figcaption></figure></div>
+<h3>Filling Line Reliability & Maintenance Improvement</h3>
+<p class="project-lead">Current work focused on maintaining production line performance through structured maintenance, breakdown response, equipment monitoring and improvement activities.</p>
+<div class="feature"><figure><img src="images/khs-training.webp" alt="Engineers giving a thumbs up in front of a KHS filling line after completing OEM training" width="1200" height="900" loading="lazy"><figcaption>Team photo after completing the KHS OEM training</figcaption></figure><div class="feature-text"><h4>KHS OEM training</h4><p>Completed specialised OEM training on KHS beverage lines (Innopro, Innofill, Innopas, Innocheck, Innopack and Innopal), gaining advanced proficiency in sensor calibration, recipe driven format changeovers, machine control logic and rapid electromechanical troubleshooting.</p></div></div>
 <div class="chips"><span class="chip">Mechanical maintenance</span><span class="chip">Reliability</span><span class="chip">Root cause analysis</span><span class="chip">Lean</span><span class="chip">SOP</span><span class="chip">SAP</span><span class="chip">KHS equipment</span></div>
 <details class="study"><summary>Case study details</summary>
 <div class="case-grid">
-        <div class="case"><h4>Operational scope</h4><p>Mechanical support for can and bottle filling-line machinery and associated utility systems in a beverage manufacturing environment.</p></div>
-        <div class="case"><h4>Maintenance approach</h4><p>Carry out preventive and breakdown maintenance, troubleshoot equipment faults and support root-cause-based corrective actions to reduce unplanned downtime.</p></div>
-        <div class="case"><h4>Improvement work</h4><p>Contribute to Lean activities, SOP standardisation and preventive-maintenance routines, while supporting new-line installation activities.</p></div>
-        <div class="case"><h4>Systems & exposure</h4><p>Track machine performance and maintenance information, support spare-parts control through SAP, and apply learning from KHS OEM training across beverage-line equipment.</p></div>
+        <div class="case"><h4>Operational scope</h4><p>Mechanical support for can and bottle filling line machinery and associated utility systems in a beverage manufacturing environment.</p></div>
+        <div class="case"><h4>Maintenance approach</h4><p>Carry out preventive and breakdown maintenance, troubleshoot equipment faults and support root cause based corrective actions to reduce unplanned downtime.</p></div>
+        <div class="case"><h4>Improvement work</h4><p>Contribute to Lean activities, SOP standardisation and preventive maintenance routines, while supporting new line installation activities.</p></div>
+        <div class="case"><h4>Systems & exposure</h4><p>Track machine performance and maintenance information, support spare parts control through SAP, and apply learning from KHS OEM training across beverage line equipment.</p></div>
       </div>
 
 </details>
@@ -322,39 +328,39 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
 
 <section id="experience"><div class="wrap">
   <div class="section-head"><div><div class="kicker">Professional journey</div><h2>Industry experience.</h2></div>
-    <p class="section-intro">A progression through aluminium manufacturing, healthcare manufacturing and beverage production.</p>
+    
   </div>
   <div class="timeline">
     <article class="timeline-item"><div class="date">Oct 2025 to Present</div><div><h3>Mechanical Engineer</h3><div class="org">Ceylon Beverage International (Pvt) Ltd, Horana</div><ul>
-      <li>Execute preventive and breakdown maintenance on production-line machinery and utility systems.</li>
-      <li>Troubleshoot equipment issues and support root-cause-based corrective actions to minimise unplanned downtime.</li>
-      <li>Monitor machine performance and maintenance information; support spare-parts inventory and procurement through SAP.</li>
-      <li>Contribute to Lean projects, SOP standardisation, preventive-maintenance improvements and new-line installation support.</li>
-      <li>Completed OEM training on KHS beverage-line equipment, including Innopro, Innofill, Innopas, Innocheck, Innopack and Innopal systems.</li>
+      <li>Execute preventive and breakdown maintenance on production line machinery and utility systems.</li>
+      <li>Troubleshoot equipment issues and support root cause based corrective actions to minimise unplanned downtime.</li>
+      <li>Monitor machine performance and maintenance information; support spare parts inventory and procurement through SAP.</li>
+      <li>Contribute to Lean projects, SOP standardisation, preventive maintenance improvements and new line installation support.</li>
+      <li>Completed OEM training on KHS beverage line equipment, including Innopro, Innofill, Innopas, Innocheck, Innopack and Innopal systems.</li>
     </ul></div></article>
     <article class="timeline-item"><div class="date">Jul to Oct 2024</div><div><h3>Trainee Manufacturing & Industrial Engineer</h3><div class="org">Ansell Lanka (Pvt) Ltd, Biyagama</div><ul>
-      <li>Developed PLC-based floatless level-monitoring and proximity-sensor counting prototypes.</li>
+      <li>Developed PLC based floatless level monitoring and proximity sensor counting prototypes.</li>
       <li>Gained practical exposure to pumps, valves, RTDs, temperature controllers and industrial automation components.</li>
-      <li>Participated in preventive-maintenance activities and Ansell Production System routines.</li>
+      <li>Participated in preventive maintenance activities and Ansell Production System routines.</li>
     </ul></div></article>
     <article class="timeline-item"><div class="date">Jul to Oct 2023</div><div><h3>Trainee Research & Development Engineer</h3><div class="org">Swisstek Aluminium Limited</div><ul>
-      <li>Contributed to OEE and process-improvement activities through time studies, workflow review and setup optimisation.</li>
-      <li>Created 3D CAD models for aluminium components and supported stress-analysis and factory-layout tasks.</li>
+      <li>Contributed to OEE and process improvement activities through time studies, workflow review and setup optimisation.</li>
+      <li>Created 3D CAD models for aluminium components and supported stress analysis and factory layout tasks.</li>
       <li>Supported SOP development and operator training to help sustain process improvements.</li>
     </ul></div></article>
   </div>
 </div></section>
 <section id="skills"><div class="wrap">
   <div class="section-head"><div><div class="kicker">Technical toolkit</div><h2>Capabilities & tools.</h2></div>
-    <p class="section-intro">Grouped by the engineering work they support rather than as a long software list.</p>
+    
   </div>
   <div class="two-col">
     <div class="skill"><h3>Maintenance & reliability</h3><p>Preventive and breakdown maintenance, troubleshooting, root cause analysis, TPM concepts, pumps, valves, pneumatics and utility systems.</p></div>
     <div class="skill"><h3>Manufacturing improvement</h3><p>OEE, time study, process standardisation, SOP development, Lean, Kaizen and Six Sigma fundamentals.</p></div>
     <div class="skill"><h3>Industrial automation</h3><p>Omron PLCs, ladder logic, HMI/SCADA fundamentals, sensors, actuators and industrial control systems.</p></div>
-    <div class="skill"><h3>Data analysis & visualisation</h3><p>Python, R/RStudio, Excel, Power BI, ANOVA, Tukey’s HSD and Chi-square analysis.</p></div>
+    <div class="skill"><h3>Data analysis & visualisation</h3><p>Python, R/RStudio, Excel, Power BI, ANOVA, Tukey’s HSD and Chi square analysis.</p></div>
     <div class="skill"><h3>Mechanical design & manufacturing</h3><p>SolidWorks, Fusion 360, AutoCAD, 3D scanning, reverse engineering, mold design, FDM printing and sand casting.</p></div>
-    <div class="skill"><h3>Project & operations tools</h3><p>SAP, Microsoft Project, Primavera P6 and project-management fundamentals.</p></div>
+    <div class="skill"><h3>Project & operations tools</h3><p>SAP, Microsoft Project, Primavera P6 and project management fundamentals.</p></div>
   </div>
 </div></section>
 <section id="education"><div class="wrap">
@@ -373,13 +379,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
     <div class="cert">Root Cause Analysis<small>Udemy, 2024</small></div>
     <div class="cert">ISO 14001: Environmental Management Systems<small>Udemy, 2024</small></div>
   </div>
-  <details class="more"><summary>Show 10 more certifications</summary><div class="certs"><div class="cert">Learning SAP Production Planning<small>LinkedIn Learning, 2025</small></div><div class="cert">Operational Excellence Foundations<small>LinkedIn Learning, 2025</small></div><div class="cert">Lean Six Sigma White Belt<small>Six Sigma Online and Aveta Business Institute, 2024</small></div><div class="cert">Additive Manufacturing<small>The Open University, 2024</small></div><div class="cert">BUS607: Data-Driven Decision-Making<small>Saylor Academy, 2024</small></div><div class="cert">Professional Diploma in Business Project Management<small>Udemy, 2024</small></div><div class="cert">SOLIDWORKS: Turn 2D Sketches Into 3D Models<small>Tutorialspoint, 2024</small></div><div class="cert">Sustainable Supply Chain & Supply Chain Agility<small>Udemy, 2024</small></div><div class="cert">Transport and Sustainability<small>The Open University, 2024</small></div><div class="cert">Siemens Mobility Operations Industrial Engineer Job Simulation<small>Forage, 2024</small></div></div></details>
+  <details class="more"><summary>Show 10 more certifications</summary><div class="certs"><div class="cert">Learning SAP Production Planning<small>LinkedIn Learning, 2025</small></div><div class="cert">Operational Excellence Foundations<small>LinkedIn Learning, 2025</small></div><div class="cert">Lean Six Sigma White Belt<small>Six Sigma Online and Aveta Business Institute, 2024</small></div><div class="cert">Additive Manufacturing<small>The Open University, 2024</small></div><div class="cert">BUS607: Data Driven Decision Making<small>Saylor Academy, 2024</small></div><div class="cert">Professional Diploma in Business Project Management<small>Udemy, 2024</small></div><div class="cert">SOLIDWORKS: Turn 2D Sketches Into 3D Models<small>Tutorialspoint, 2024</small></div><div class="cert">Sustainable Supply Chain & Supply Chain Agility<small>Udemy, 2024</small></div><div class="cert">Transport and Sustainability<small>The Open University, 2024</small></div><div class="cert">Siemens Mobility Operations Industrial Engineer Job Simulation<small>Forage, 2024</small></div></div></details>
 </div></section>
 <section id="contact"><div class="wrap">
   <div class="contact">
     <div class="kicker" style="color:#8ce0d0">Contact</div>
     <h2>Let’s talk engineering.</h2>
-    <p>Open to connecting on manufacturing engineering, maintenance and reliability, industrial automation, process improvement and product-development opportunities.</p>
+    <p>Open to connecting on manufacturing engineering, maintenance and reliability, industrial automation, process improvement and product development opportunities.</p>
     <div class="hero-bottom">
       <a class="btn primary" href="mailto:thambara04@gmail.com">thambara04@gmail.com</a>
       <a class="btn" href="tel:+94763934905">076 393 4905</a>
