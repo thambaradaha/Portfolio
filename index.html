@@ -55,6 +55,12 @@ ul{margin:8px 0 0;padding-left:20px}li{margin-bottom:5px}
 details{margin-top:14px}summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
 .hero{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
 .me{display:block;width:260px;height:260px;border-radius:50%;object-fit:cover;border:4px solid var(--accent);background:var(--card);justify-self:end}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.shots figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+@media(max-width:760px){.card.wide{grid-template-columns:1fr}}
 footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px}.me{order:-1;width:160px;height:160px;justify-self:start}}
 @media(max-width:640px){.job{grid-template-columns:1fr}header{padding-top:44px}}
@@ -115,9 +121,15 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 <section id="projects"><div class="wrap">
 <h2>Projects &amp; Research</h2>
 <div class="grid">
-<div class="card"><div class="yr">May 2025 · Reverse engineering project</div><h3>Digital Reconstruction &amp; Mold Design of a Rubber Foot</h3>
+<div class="card wide">
+<div class="shots">
+<figure><img src="images/foot-scan-mesh.webp" alt="3D-scanned mesh of a foot shown in CAD software" loading="lazy"><figcaption>3D-scanned mesh of the foot</figcaption></figure>
+<figure><img src="images/foot-print-prep.webp" alt="Scanned foot model on a 3D printer build plate in slicer software" loading="lazy"><figcaption>Scan model prepared for 3D printing in the slicer</figcaption></figure>
+</div>
+<div>
+<div class="yr">May 2025 · Reverse engineering project</div><h3>Digital Reconstruction &amp; Mold Design of a Rubber Foot</h3>
 <p>Captured complex geometry with EinScan 3D scanning, modelled the part and its mold in SolidWorks and Fusion 360 with manufacturability in mind, and designed a functional rubber mold for prototyping.</p>
-<div class="chips"><span class="chip">3D scanning</span><span class="chip">Mold design</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span></div></div>
+<div class="chips"><span class="chip">3D scanning</span><span class="chip">Mold design</span><span class="chip">SolidWorks</span><span class="chip">Fusion 360</span></div></div></div>
 <div class="card"><div class="yr">2025 · Group project</div><h3>Quality Defects Across Apparel Production Stages</h3>
 <p>Digitised manual quality tracking into a data-driven system. Used ANOVA, Tukey’s HSD and Chi-Square tests in Python to find defect-prone styles and operations, and built live Power BI dashboards for defect and rework trends.</p>
 <div class="chips"><span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">Statistics</span></div></div>
