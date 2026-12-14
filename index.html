@@ -128,25 +128,9 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 button{font:inherit}
 button.btn{cursor:pointer}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--fig2),var(--fig))}
-/* hero selection and cursors */
+/* hero */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:1}
-.sel{position:relative;width:100%;max-width:340px;justify-self:end;padding:10px}
-.sel .portrait{width:100%}
-.sel::before{content:"";position:absolute;inset:0;border:1.5px solid var(--fig);pointer-events:none;opacity:0;transition:opacity .2s}
-.sel i{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--fig);opacity:0;transition:opacity .2s}
-.sel i:nth-of-type(1){left:-4.5px;top:-4.5px}.sel i:nth-of-type(2){right:-4.5px;top:-4.5px}
-.sel i:nth-of-type(3){left:-4.5px;bottom:-4.5px}.sel i:nth-of-type(4){right:-4.5px;bottom:-4.5px}
-.sel::after{content:attr(data-label);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);background:var(--fig);color:#fff;font:600 11px/1 system-ui,sans-serif;padding:5px 8px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s}
-.sel:hover::before,.sel:hover i,.sel:hover::after{opacity:1}
-@media(hover:none){.sel::before,.sel i,.sel::after{opacity:1}}
-.cursors{position:absolute;inset:0;pointer-events:none;z-index:2}
-.cur{position:absolute;padding:4px 9px;border-radius:0 9px 9px 9px;font:600 11px/1.2 system-ui,sans-serif;color:#fff;white-space:nowrap;animation:d1 15s ease-in-out infinite alternate}
-.cur::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:15px;background:inherit;clip-path:polygon(0 0,100% 58%,46% 62%,30% 100%)}
-.c1{background:var(--fig2);left:56%;top:20%}
-.c2{background:#0acf83;left:68%;top:66%;animation-name:d2;animation-duration:19s}
-@keyframes d1{to{transform:translate(-70px,110px)}50%{transform:translate(-40px,30px)}}
-@keyframes d2{to{transform:translate(-90px,-40px)}50%{transform:translate(40px,-80px)}}
 /* filters */
 .filters{display:none;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 38px}
 .js .filters{display:flex}
@@ -157,13 +141,10 @@ button.btn{cursor:pointer}
 .fchip[aria-pressed=true] b{color:inherit;opacity:.7}
 .fcount{margin-left:auto;font-size:13px;color:var(--muted)}
 /* project frames */
-.project-list{gap:46px}
+.project-list{gap:24px}
 .project{position:relative;overflow:visible}
-.fname{position:absolute;left:2px;top:-26px;font:600 12px/1 system-ui,sans-serif;color:var(--muted);transition:color .2s}
 .project::before{content:"";position:absolute;inset:-1px;border:1.5px solid var(--fig);border-radius:var(--radius);opacity:0;pointer-events:none;transition:opacity .2s}
-.project::after{content:attr(data-size);position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:var(--fig);color:#fff;font:600 11px/1 system-ui,sans-serif;padding:5px 8px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
-.project:hover::before,.project:hover::after,.project:focus-within::before,.project:focus-within::after{opacity:1}
-.project:hover .fname,.project:focus-within .fname{color:var(--fig)}
+.project:hover::before,.project:focus-within::before{opacity:1}
 .gallery figure{overflow:hidden;border-radius:12px}
 .gallery img,.feature img{cursor:zoom-in;transition:transform .4s}
 .gallery figure:hover img,.feature figure:hover img{transform:scale(1.04)}
@@ -185,8 +166,6 @@ button.btn{cursor:pointer}
 .dock [data-tip]:hover::after,.dock [data-tip]:focus-visible::after{opacity:1}
 @media(hover:none){.dock [data-tip]::after{display:none}}
 footer{padding-bottom:100px}
-.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:#1e1e1e;color:#fff;padding:9px 15px;border-radius:8px;font:600 13px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 /* inspector */
 .scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}
 .scrim.open{opacity:1}
@@ -226,7 +205,6 @@ footer{padding-bottom:100px}
  .project:has(>.gallery)>*{grid-column:1}
  .project:has(>.gallery)>.gallery{grid-column:2;grid-row:1/span 7;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
  .project:has(>.gallery) .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .project:has(>.gallery)>.fname{grid-column:auto}
 }
 @media(min-width:1280px){
  :root{--max:1200px}
@@ -247,7 +225,6 @@ footer{padding-bottom:100px}
  .nav-inner a:not(.brand){display:none}
  .hero{padding-bottom:34px}
  .hero-grid{gap:18px}
- .sel{order:-1;width:140px;justify-self:start;padding:6px}
  .hero-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
  .hero-bottom .btn{width:100%}.hero-bottom .btn.primary{grid-column:1/-1}
  .stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
@@ -256,7 +233,7 @@ footer{padding-bottom:100px}
  .panel{padding:18px}
  .filters{gap:6px;margin-bottom:34px}.fcount{width:100%;margin:4px 0 0}
  .project{padding:18px;border-radius:16px}
- .project-list{gap:44px}
+ .project-list{gap:18px}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .case-grid{grid-template-columns:1fr}
  .skill,.timeline-item{padding:18px}
@@ -264,14 +241,76 @@ footer{padding-bottom:100px}
  .contact{padding:22px;border-radius:18px}
  .contact .hero-bottom{grid-template-columns:1fr}
  .contact .btn{overflow-wrap:anywhere}
- .cursors{display:none}
  .inspect{top:auto;left:0;right:0;width:100%;height:86vh;height:86dvh;border-radius:16px 16px 0 0;transform:translateY(100%)}
  .inspect.open{transform:none}
  .lb .prev,.lb .next{top:auto;bottom:14px;transform:none}
 }
-@media(max-width:560px){.dock a,.dock button{width:38px;height:38px}.dock{padding:5px;bottom:10px}.toast{bottom:76px}}
+@media(max-width:560px){.dock a,.dock button{width:38px;height:38px}.dock{padding:5px;bottom:10px}}
 @media(max-width:380px){.stats{grid-template-columns:1fr}.hero-bottom{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.cursors{display:none}*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== engineering layer ===== */
+.pf{position:relative;isolation:isolate;width:100%;max-width:340px;justify-self:end}
+.pf .portrait{width:100%}
+.pf::before,.pf::after{content:"";position:absolute;z-index:-1;opacity:.75}
+.pf::before{left:-24px;right:-24px;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--accent) 0 14px,transparent 14px 18px,var(--accent) 18px 21px,transparent 21px 25px)}
+.pf::after{top:-24px;bottom:-24px;left:50%;width:1px;background:repeating-linear-gradient(180deg,var(--accent) 0 14px,transparent 14px 18px,var(--accent) 18px 21px,transparent 21px 25px)}
+@media(max-width:760px){.pf{order:-1;width:150px;justify-self:start}}
+.ruler{position:fixed;left:0;top:0;bottom:0;width:14px;z-index:25;pointer-events:none;opacity:.8;background:repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 10px) 0 0/6px 100% no-repeat,repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 50px) 0 0/13px 100% no-repeat}
+.ruler i{position:absolute;left:0;top:calc(var(--p,0) * (100% - 2px));width:14px;height:2px;background:var(--fig)}
+@media(max-width:1099px){.ruler{display:none}}
+.tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin:0 0 22px}
+.tblock div{background:var(--bg);padding:8px 12px}
+.tblock span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tblock b{font-size:14px;color:var(--ink)}
+/* lab */
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.lab-card h3{margin:0 0 6px;font-size:20px}
+.lab-note{margin:0 0 20px;color:var(--muted);font-size:14px}
+.oee{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:22px;align-items:center}
+.gauge{position:relative}
+.gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.gauge path{fill:none;stroke-width:9;stroke-linecap:round}
+.g-bg{stroke:var(--line)}.g-fg{stroke:var(--accent);transition:stroke-dasharray .35s ease}
+.g-val{position:absolute;left:0;right:0;bottom:0;text-align:center;line-height:1.1}
+.g-val output{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.g-val span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.sliders{display:grid;gap:14px}
+.sliders label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;font-weight:650}
+.sliders output{color:var(--muted)}
+.sliders input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.loss{display:grid;gap:8px;margin-top:22px}
+.loss div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.loss .bar{display:block;height:10px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.loss .bar i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mini{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;cursor:pointer}
+.mini:hover{border-color:var(--fig)}
+.verdict{margin:14px 0 0;font-size:14px;color:var(--body)}
+.flow{display:grid;margin:4px 0 18px}
+.node{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm st" "sm st";align-items:center;gap:0 12px;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.node:hover{border-color:var(--fig)}
+.node .nm{grid-area:nm;font-weight:700}.node small{grid-area:sm;color:var(--muted)}
+.node .st{grid-area:st;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(10,207,131,.18);color:#0a9d63}
+.node[data-state=wait]{border-color:#e0a02b}
+.node[data-state=wait] .st{background:rgba(224,160,43,.2);color:#b87a0a}
+.node[data-state=fault]{border-color:#e5484d;background:rgba(229,72,77,.1)}
+.node[data-state=fault] .st{background:#e5484d;color:#fff}
+.belt{display:block;height:18px;width:2px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--accent) 0 5px,transparent 5px 10px) 0 0/2px 10px;animation:belt .6s linear infinite}
+.flow[data-run=off] .belt{animation-play-state:paused;opacity:.3}
+@keyframes belt{to{background-position:0 10px}}
+.readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.readout b{font-size:30px;letter-spacing:-.03em;color:var(--ink)}
+@media(max-width:560px){.oee{grid-template-columns:1fr}.gauge{max-width:220px}.loss div{grid-template-columns:110px minmax(0,1fr)}}
+/* blueprint theme */
+:root[data-theme="blueprint"]{--bg:#0b3a82;--surface:#0d438f;--surface2:#0a3578;--ink:#eaf3ff;--body:#cfe3ff;--muted:#9fc3f3;--line:rgba(234,243,255,.38);--accent:#8fd3ff;--on-accent:#062350;--hero1:#0b3a82;--hero2:#0a3278;--glow:transparent;--shadow:none;--radius:3px;color-scheme:dark}
+:root[data-theme="blueprint"] body{background-image:linear-gradient(rgba(234,243,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.07) 1px,transparent 1px),linear-gradient(rgba(234,243,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.15) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
+:root[data-theme="blueprint"] :is(h1,h2,h3,.brand,.stat strong,.kicker,.project-index){font-family:ui-monospace,"Cascadia Code",Consolas,"Courier New",monospace}
+:root[data-theme="blueprint"] h1{letter-spacing:-.02em}
+:root[data-theme="blueprint"] :is(.chip,.fchip,.pill,.btn,.mini,.inspect-btn,.node .st){border-radius:2px}
+:root[data-theme="blueprint"] :is(.project,.stat,.skill,.timeline-item,.cert,.panel,.case,.fact){border-color:rgba(234,243,255,.55)}
+:root[data-theme="blueprint"] .contact{background:#072a5e}
+:root[data-theme="blueprint"] .portrait{border-color:var(--ink)}
 </style>
 <script src="theme.js"></script>
 </head>
@@ -282,7 +321,7 @@ footer{padding-bottom:100px}
 <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Capabilities</a><a href="#education">Education</a><a href="#contact">Contact</a>
 </div></nav>
 <main id="top">
-<header class="hero"><div class="cursors" aria-hidden="true"><span class="cur c1">Reliability</span><span class="cur c2">Design</span></div><div class="wrap">
+<header class="hero"><div class="wrap">
 <div class="hero-grid">
 <div>
 <div class="eyebrow">Manufacturing, Mechanical and Industrial Engineering</div>
@@ -294,7 +333,7 @@ footer{padding-bottom:100px}
 <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 </div>
-<div class="sel" data-label="Portrait 640 × 640"><i></i><i></i><i></i><i></i><img class="portrait" src="images/profile.webp" alt="Thambara Dahanayaka" width="640" height="640"></div>
+<div class="pf"><img class="portrait" src="images/profile.webp" alt="Thambara Dahanayaka" width="640" height="640"></div>
 </div>
 <div class="stats">
 <div class="stat"><strong>85%+</strong><span>monthly mechanical efficiency on can and bottle filling lines</span></div>
@@ -336,7 +375,7 @@ footer{padding-bottom:100px}
 </div>
 <div class="filters" role="toolbar" aria-label="Filter projects"><button class="fchip" type="button" data-f="all" aria-pressed="true">All <b></b></button><button class="fchip" type="button" data-f="maintenance" aria-pressed="false">Maintenance <b></b></button><button class="fchip" type="button" data-f="automation" aria-pressed="false">Automation <b></b></button><button class="fchip" type="button" data-f="process" aria-pressed="false">Process <b></b></button><button class="fchip" type="button" data-f="data" aria-pressed="false">Data <b></b></button><button class="fchip" type="button" data-f="design" aria-pressed="false">Design <b></b></button><span class="fcount" aria-live="polite"></span></div>
 <div class="project-list">
-<article class="project featured" id="p1" data-cat="data" data-frame="Frame 01"><span class="fname">Frame 01</span>
+<article class="project featured" id="p1" data-cat="data" data-frame="Project 01">
 <div class="p-head"><span class="project-index">Project 01</span><div class="project-type"><strong>Final year engineering project</strong><span>Jay Jay Mills Lanka, 2025</span></div></div>
 <h3>Digital Transformation of Quality &amp; Operational Reporting in Apparel Manufacturing</h3>
 <p class="project-lead">A data driven approach to improving visibility of quality performance by moving operational reporting away from fragmented manual data collection and towards structured analysis and visual reporting.</p>
@@ -353,7 +392,7 @@ footer{padding-bottom:100px}
 <p class="project-note">Research extension: related work was presented at the International Research Conference on Smart Computing and Systems Engineering 2026 under the title “Integrating Statistical Root Cause Analysis and Machine Learning for Proactive Defect Mitigation and Resource Efficiency in Apparel Manufacturing.”</p>
 </details>
 </article>
-<article class="projectNone" id="p2" data-cat="process" data-frame="Frame 02"><span class="fname">Frame 02</span>
+<article class="project" id="p2" data-cat="process" data-frame="Project 02">
 <div class="p-head"><span class="project-index">Project 02</span><div class="project-type"><strong>R&amp;D Engineering trainee project</strong><span>Swisstek Aluminium, 2023</span></div></div>
 <h3>OEE Improvement: Tile Beading Puncher</h3>
 <p class="project-lead">A shop floor improvement study focused on understanding equipment losses and stabilising a tile beading punching operation through time study, process standardisation and practical corrective actions.</p>
@@ -370,7 +409,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p3" data-cat="automation" data-frame="Frame 03"><span class="fname">Frame 03</span>
+<article class="project" id="p3" data-cat="automation" data-frame="Project 03">
 <div class="p-head"><span class="project-index">Project 03</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
 <h3>PLC Based Floatless Tank Level Monitoring Prototype</h3>
 <p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank level monitoring by using a floatless level control arrangement with Omron components.</p>
@@ -387,7 +426,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p4" data-cat="automation" data-frame="Frame 04"><span class="fname">Frame 04</span>
+<article class="project" id="p4" data-cat="automation" data-frame="Project 04">
 <div class="p-head"><span class="project-index">Project 04</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
 <h3>Proximity Sensor Counter for Porcelain Formers</h3>
 <p class="project-lead">A small automation concept developed to replace manual counting of porcelain formers with sensor based detection and PLC ladder logic.</p>
@@ -404,7 +443,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p5" data-cat="design" data-frame="Frame 05"><span class="fname">Frame 05</span>
+<article class="project" id="p5" data-cat="design" data-frame="Project 05">
 <div class="p-head"><span class="project-index">Project 05</span><div class="project-type"><strong>Reverse engineering project</strong><span>2025</span></div></div>
 <h3>Reverse Engineering &amp; Mold Design of a Rubber Foot Component</h3>
 <p class="project-lead">A digital reconstruction workflow that started with a physical rubber foot form and translated its geometry into a CAD model and mold/cavity design for prototyping.</p>
@@ -421,7 +460,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p6" data-cat="design" data-frame="Frame 06"><span class="fname">Frame 06</span>
+<article class="project" id="p6" data-cat="design" data-frame="Project 06">
 <div class="p-head"><span class="project-index">Project 06</span><div class="project-type"><strong>Manufacturing project</strong><span>2025</span></div></div>
 <h3>FDM Pattern Based Aluminium Impeller Casting</h3>
 <p class="project-lead">Explored the integration of additive manufacturing and conventional sand casting by using an FDM 3D printed pattern to produce an aluminium impeller.</p>
@@ -438,7 +477,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p7" data-cat="design" data-frame="Frame 07"><span class="fname">Frame 07</span>
+<article class="project" id="p7" data-cat="design" data-frame="Project 07">
 <div class="p-head"><span class="project-index">Project 07</span><div class="project-type"><strong>Inter university event</strong><span>22 to 24 February 2025</span></div></div>
 <h3>3D Printed Assistive Medical Device Makeathon</h3>
 <p class="project-lead">Participated in the Sri Lanka Inter University Makeathon on 3D printed assistive medical devices, involving a silicone rubber slipper mold made using a 3D printed mold.</p>
@@ -455,7 +494,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p8" data-cat="design" data-frame="Frame 08"><span class="fname">Frame 08</span>
+<article class="project" id="p8" data-cat="design" data-frame="Project 08">
 <div class="p-head"><span class="project-index">Project 08</span><div class="project-type"><strong>R&amp;D engineering work</strong><span>Swisstek Aluminium, 2023</span></div></div>
 <h3>CAD Design, Stress Analysis &amp; Factory Layout Support</h3>
 <p class="project-lead">Supported product and factory engineering tasks through 3D modelling, structural analysis and layout work in an aluminium manufacturing environment.</p>
@@ -472,7 +511,7 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
-<article class="projectNone" id="p9" data-cat="maintenance" data-frame="Frame 09"><span class="fname">Frame 09</span>
+<article class="project" id="p9" data-cat="maintenance" data-frame="Project 09">
 <div class="p-head"><span class="project-index">Project 09</span><div class="project-type"><strong>Ongoing engineering work</strong><span>Ceylon Beverage International</span></div></div>
 <h3>Filling Line Reliability &amp; Maintenance Improvement</h3>
 <p class="project-lead">Current work focused on maintaining production line performance through structured maintenance, breakdown response, equipment monitoring and improvement activities.</p>
@@ -489,6 +528,46 @@ footer{padding-bottom:100px}
 
 </details>
 </article>
+</div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Engineering lab</div><h2>Interactive lab</h2></div></div>
+<div class="lab-grid">
+<div class="panel lab-card" id="oee">
+<h3>OEE calculator</h3>
+<p class="lab-note">OEE is availability times performance times quality. Move the sliders to see how each loss pulls it down. Example values only, not project data.</p>
+<div class="oee">
+<div class="gauge"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="g-bg" d="M10 60A50 50 0 0 1 110 60"/><path class="g-fg" id="g-fg" d="M10 60A50 50 0 0 1 110 60" pathLength="100" stroke-dasharray="0 100"/></svg><div class="g-val"><output id="oee-val">0%</output><span>OEE</span></div></div>
+<div class="sliders">
+<label>Availability <output id="o-a">90%</output><input id="a" type="range" min="40" max="100" value="90"></label>
+<label>Performance <output id="o-p">85%</output><input id="p" type="range" min="40" max="100" value="85"></label>
+<label>Quality <output id="o-q">95%</output><input id="q" type="range" min="70" max="100" value="95"></label>
+</div>
+</div>
+<div class="loss" aria-hidden="true">
+<div><span>After availability</span><span class="bar"><i id="l1"></i></span></div>
+<div><span>After performance</span><span class="bar"><i id="l2"></i></span></div>
+<div><span>After quality (OEE)</span><span class="bar"><i id="l3"></i></span></div>
+</div>
+<p class="verdict" id="o-verdict" aria-live="polite"></p>
+<div class="presets"><button type="button" class="mini" data-preset="78,82,94">Example around 60%</button><button type="button" class="mini" data-preset="92,95,98">Example around 85%</button></div>
+</div>
+<div class="panel lab-card" id="line">
+<h3>Filling line simulator</h3>
+<p class="lab-note">Select a machine to stop it. In a line like this, one stop starves the machines after it and blocks the ones before it. The machine families come from my KHS OEM training, and the order is a simplified example.</p>
+<div class="flow" data-run="on" role="group" aria-label="Filling line machines">
+<button type="button" class="node" aria-pressed="false" data-name="The process stage"><span class="nm">Process</span><small>Innopro</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
+<button type="button" class="node" aria-pressed="false" data-name="The filler"><span class="nm">Filling</span><small>Innofill</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
+<button type="button" class="node" aria-pressed="false" data-name="The pasteuriser"><span class="nm">Pasteurising</span><small>Innopas</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
+<button type="button" class="node" aria-pressed="false" data-name="The inspection unit"><span class="nm">Inspection</span><small>Innocheck</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
+<button type="button" class="node" aria-pressed="false" data-name="The packer"><span class="nm">Packing</span><small>Innopack</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
+<button type="button" class="node" aria-pressed="false" data-name="The palletiser"><span class="nm">Palletising</span><small>Innopal</small><span class="st">Running</span></button>
+</div>
+<div class="readout"><span>Line output</span><b id="lo">100%</b></div>
+<p class="verdict" id="lmsg" aria-live="polite"></p>
+<div class="presets"><button type="button" class="mini" id="lreset">Reset line</button></div>
+</div>
 </div>
 </div></section>
 
@@ -554,7 +633,6 @@ footer{padding-bottom:100px}
     <p>Open to connecting on manufacturing engineering, maintenance and reliability, industrial automation, process improvement and product development opportunities.</p>
     <div class="hero-bottom">
       <a class="btn primary" href="mailto:thambara04@gmail.com">thambara04@gmail.com</a>
-<button class="btn" type="button" data-copy="thambara04@gmail.com">Copy email</button>
       <a class="btn" href="tel:+94763934905">076 393 4905</a>
       <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/thambaradahanayaka" target="_blank" rel="noopener">GitHub</a>
@@ -562,10 +640,22 @@ footer{padding-bottom:100px}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Thambara Dahanayaka. Galle, Sri Lanka.</div></footer>
+<footer><div class="wrap">
+<div class="tblock" aria-label="Drawing title block">
+<div><span>Drawing</span><b>Engineering portfolio</b></div>
+<div><span>Drawn by</span><b>T. Dahanayaka</b></div>
+<div><span>Location</span><b>Galle, Sri Lanka</b></div>
+<div><span>Scale</span><b>1:1</b></div>
+<div><span>Units</span><b>mm</b></div>
+<div><span>Sheet</span><b>1 of 1</b></div>
+<div><span>Revision</span><b>2026</b></div>
+</div>
+© 2026 Thambara Dahanayaka. Galle, Sri Lanka.
+</div></footer>
+
 <div class="progress" aria-hidden="true"></div>
-<div class="toast" role="status" aria-live="polite"></div>
-<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="4" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="5" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="6" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
+<div class="ruler" aria-hidden="true"><i></i></div>
+<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#lab" data-spy="lab" data-tip="Lab" data-key="4" aria-label="Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="5" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="6" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="7" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
 <div class="scrim" hidden></div>
 <aside class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Project inspector" hidden>
 <header><div><span class="i-frame"></span><strong class="i-title"></strong></div>
