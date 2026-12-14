@@ -8,8 +8,8 @@ const main = $('main'), dock = $('.dock'), topnav = $('nav');
 const insp = $('#inspect'), scrim = $('.scrim'), lb = $('#lb');
 let openPanel = null, lbOpen = false, lastFocus = null, lastLb = null, cur = null, group = [], gi = 0;
 
-/* theme: light, dark, blueprint */
-const THEMES = ['light', 'dark', 'blueprint'];
+/* theme */
+const THEMES = ['light', 'dark'];
 const themeBtn = $('#theme');
 const currentTheme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 function applyTheme(t, save) {
@@ -40,7 +40,7 @@ const spyIO = new IntersectionObserver(es => es.forEach(e => {
     on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   });
 }), { rootMargin: '-45% 0px -50% 0px' });
-Object.entries({ top: $('header.hero'), about: $('#about'), projects: $('#projects'), lab: $('#lab'), experience: $('#experience'), skills: $('#skills'), education: $('#education'), contact: $('#contact') })
+Object.entries({ top: $('header.hero'), about: $('#about'), projects: $('#projects'), experience: $('#experience'), skills: $('#skills'), education: $('#education'), contact: $('#contact') })
   .forEach(([id, el]) => { if (el) { el.dataset.spyId = id; spyIO.observe(el); } });
 
 /* reveal on scroll */
@@ -190,56 +190,49 @@ addEventListener('keydown', e => {
   if (lbOpen) { if (e.key === 'ArrowLeft') moveLb(-1); if (e.key === 'ArrowRight') moveLb(1); return; }
   if (openPanel === 'inspect') { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  const i = '1234567'.indexOf(e.key);
+  const i = '123456'.indexOf(e.key);
   if (i > -1 && links[i]) links[i].click();
   if (e.key === 't' || e.key === 'T') toggleTheme();
 });
-/* OEE calculator */
-const oee = $('#oee');
-if (oee) {
-  const A = $('#a'), P = $('#p'), Q = $('#q');
-  const draw = () => {
-    const a = +A.value / 100, p = +P.value / 100, q = +Q.value / 100, o = a * p * q;
-    $('#o-a').textContent = A.value + '%'; $('#o-p').textContent = P.value + '%'; $('#o-q').textContent = Q.value + '%';
-    $('#oee-val').textContent = (o * 100).toFixed(1) + '%';
-    $('#g-fg').style.strokeDasharray = (o * 100) + ' 100';
-    $('#l1').style.width = a * 100 + '%'; $('#l2').style.width = a * p * 100 + '%'; $('#l3').style.width = o * 100 + '%';
-    $('#o-verdict').textContent = o >= 0.85 ? 'At or above the common 85% world class benchmark.' : o >= 0.6 ? 'Room to improve. Find the biggest loss first.' : 'Large losses. Fix the biggest one first.';
+/* P and ID level loop */
+const pid = $('#pid');
+if (pid) {
+  const liq = $('#pid-liq'), lsh = $('#pid-lsh'), lsl = $('#pid-lsl'), pump = $('#pid-pump');
+  const dem = $('#pid-demand'), btn = $('#pid-pause');
+  const TOP = 52, H = 196, LOW = 25, HIGH = 85, IN = 10;
+  let L = 60, on = true, running = true, last = 0, raf = 0;
+  const paint = () => {
+    liq.setAttribute('y', TOP + H * (1 - L / 100));
+    liq.setAttribute('height', H * L / 100);
+    const h = L >= HIGH, l = L > LOW;
+    lsh.dataset.on = h; lsl.dataset.on = l; pump.dataset.on = on;
+    pid.dataset.pump = on ? 'on' : 'off';
+    pid.dataset.out = +dem.value > 0 && L > 0 ? 'on' : 'off';
+    $('#pid-level').textContent = Math.round(L) + '%';
+    $('#pid-s-h').textContent = h ? 'Covered' : 'Clear';
+    $('#pid-s-l').textContent = l ? 'Covered' : 'Clear';
+    $('#pid-s-p').textContent = on ? 'Running' : 'Stopped';
+    $('#pid-dv').textContent = dem.value + '%';
   };
-  [A, P, Q].forEach(i => i.addEventListener('input', draw));
-  $$('[data-preset]', oee).forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.preset.split(',');
-    A.value = v[0]; P.value = v[1]; Q.value = v[2]; draw();
-  }));
-  draw();
-}
-
-/* filling line simulator */
-const flow = $('.flow');
-if (flow) {
-  const nodes = $$('.node', flow), msg = $('#lmsg'), out = $('#lo');
-  const render = () => {
-    const down = nodes.map((n, i) => (n.getAttribute('aria-pressed') === 'true' ? i : -1)).filter(i => i > -1);
-    nodes.forEach((n, i) => {
-      let st = 'run', txt = 'Running';
-      if (down.includes(i)) { st = 'fault'; txt = 'Stopped'; }
-      else if (down.length) {
-        const f = down.reduce((b, d) => (Math.abs(d - i) < Math.abs(b - i) ? d : b), down[0]);
-        st = 'wait'; txt = f < i ? 'Starved' : 'Blocked';
-      }
-      n.dataset.state = st; $('.st', n).textContent = txt;
-    });
-    flow.dataset.run = down.length ? 'off' : 'on';
-    out.textContent = down.length ? '0%' : '100%';
-    msg.textContent = down.length
-      ? (down.length === 1 ? nodes[down[0]].dataset.name + ' is stopped, so the whole line stops.' : down.length + ' machines are stopped.') + ' Finding the root cause quickly is what brings output back.'
-      : 'All machines are running. Select one to stop it.';
+  const tick = t => {
+    const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t;
+    if (running) {
+      if (L <= LOW) on = true; else if (L >= HIGH) on = false;
+      L = Math.max(0, Math.min(100, L + ((on ? IN : 0) - (+dem.value / 100) * 8) * dt));
+    }
+    paint();
+    raf = requestAnimationFrame(tick);
   };
-  nodes.forEach(n => n.addEventListener('click', () => {
-    n.setAttribute('aria-pressed', String(n.getAttribute('aria-pressed') !== 'true'));
-    render();
-  }));
-  $('#lreset').addEventListener('click', () => { nodes.forEach(n => n.setAttribute('aria-pressed', 'false')); render(); });
-  render();
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(raf);
+    if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }).observe(pid);
+  dem.addEventListener('input', paint);
+  btn.addEventListener('click', () => {
+    running = !running;
+    btn.textContent = running ? 'Pause' : 'Resume';
+    pid.dataset.run = running ? 'on' : 'off';
+  });
+  paint();
 }
 })();

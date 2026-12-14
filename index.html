@@ -249,68 +249,38 @@ footer{padding-bottom:100px}
 @media(max-width:380px){.stats{grid-template-columns:1fr}.hero-bottom{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-/* ===== engineering layer ===== */
-.pf{position:relative;isolation:isolate;width:100%;max-width:340px;justify-self:end}
-.pf .portrait{width:100%}
-.pf::before,.pf::after{content:"";position:absolute;z-index:-1;opacity:.75}
-.pf::before{left:-24px;right:-24px;top:50%;height:1px;background:repeating-linear-gradient(90deg,var(--accent) 0 14px,transparent 14px 18px,var(--accent) 18px 21px,transparent 21px 25px)}
-.pf::after{top:-24px;bottom:-24px;left:50%;width:1px;background:repeating-linear-gradient(180deg,var(--accent) 0 14px,transparent 14px 18px,var(--accent) 18px 21px,transparent 21px 25px)}
-@media(max-width:760px){.pf{order:-1;width:150px;justify-self:start}}
-.ruler{position:fixed;left:0;top:0;bottom:0;width:14px;z-index:25;pointer-events:none;opacity:.8;background:repeating-linear-gradient(to bottom,var(--muted) 0 1px,transparent 1px 10px) 0 0/6px 100% no-repeat,repeating-linear-gradient(to bottom,var(--ink) 0 1px,transparent 1px 50px) 0 0/13px 100% no-repeat}
-.ruler i{position:absolute;left:0;top:calc(var(--p,0) * (100% - 2px));width:14px;height:2px;background:var(--fig)}
-@media(max-width:1099px){.ruler{display:none}}
-.tblock{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink);margin:0 0 22px}
-.tblock div{background:var(--bg);padding:8px 12px}
-.tblock span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tblock b{font-size:14px;color:var(--ink)}
-/* lab */
-.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
-.lab-card h3{margin:0 0 6px;font-size:20px}
-.lab-note{margin:0 0 20px;color:var(--muted);font-size:14px}
-.oee{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:22px;align-items:center}
-.gauge{position:relative}
-.gauge svg{display:block;width:100%;height:auto;overflow:visible}
-.gauge path{fill:none;stroke-width:9;stroke-linecap:round}
-.g-bg{stroke:var(--line)}.g-fg{stroke:var(--accent);transition:stroke-dasharray .35s ease}
-.g-val{position:absolute;left:0;right:0;bottom:0;text-align:center;line-height:1.1}
-.g-val output{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
-.g-val span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.1em}
-.sliders{display:grid;gap:14px}
-.sliders label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;font-weight:650}
-.sliders output{color:var(--muted)}
-.sliders input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
-.loss{display:grid;gap:8px;margin-top:22px}
-.loss div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
-.loss .bar{display:block;height:10px;background:var(--surface2);border-radius:2px;overflow:hidden}
-.loss .bar i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+/* ===== P and ID ===== */
 .mini{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;cursor:pointer}
 .mini:hover{border-color:var(--fig)}
-.verdict{margin:14px 0 0;font-size:14px;color:var(--body)}
-.flow{display:grid;margin:4px 0 18px}
-.node{display:grid;grid-template-columns:1fr auto;grid-template-areas:"nm st" "sm st";align-items:center;gap:0 12px;width:100%;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
-.node:hover{border-color:var(--fig)}
-.node .nm{grid-area:nm;font-weight:700}.node small{grid-area:sm;color:var(--muted)}
-.node .st{grid-area:st;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(10,207,131,.18);color:#0a9d63}
-.node[data-state=wait]{border-color:#e0a02b}
-.node[data-state=wait] .st{background:rgba(224,160,43,.2);color:#b87a0a}
-.node[data-state=fault]{border-color:#e5484d;background:rgba(229,72,77,.1)}
-.node[data-state=fault] .st{background:#e5484d;color:#fff}
-.belt{display:block;height:18px;width:2px;margin:0 auto;background:repeating-linear-gradient(180deg,var(--accent) 0 5px,transparent 5px 10px) 0 0/2px 10px;animation:belt .6s linear infinite}
-.flow[data-run=off] .belt{animation-play-state:paused;opacity:.3}
-@keyframes belt{to{background-position:0 10px}}
-.readout{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.readout b{font-size:30px;letter-spacing:-.03em;color:var(--ink)}
-@media(max-width:560px){.oee{grid-template-columns:1fr}.gauge{max-width:220px}.loss div{grid-template-columns:110px minmax(0,1fr)}}
-/* blueprint theme */
-:root[data-theme="blueprint"]{--bg:#0b3a82;--surface:#0d438f;--surface2:#0a3578;--ink:#eaf3ff;--body:#cfe3ff;--muted:#9fc3f3;--line:rgba(234,243,255,.38);--accent:#8fd3ff;--on-accent:#062350;--hero1:#0b3a82;--hero2:#0a3278;--glow:transparent;--shadow:none;--radius:3px;color-scheme:dark}
-:root[data-theme="blueprint"] body{background-image:linear-gradient(rgba(234,243,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.07) 1px,transparent 1px),linear-gradient(rgba(234,243,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.15) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
-:root[data-theme="blueprint"] :is(h1,h2,h3,.brand,.stat strong,.kicker,.project-index){font-family:ui-monospace,"Cascadia Code",Consolas,"Courier New",monospace}
-:root[data-theme="blueprint"] h1{letter-spacing:-.02em}
-:root[data-theme="blueprint"] :is(.chip,.fchip,.pill,.btn,.mini,.inspect-btn,.node .st){border-radius:2px}
-:root[data-theme="blueprint"] :is(.project,.stat,.skill,.timeline-item,.cert,.panel,.case,.fact){border-color:rgba(234,243,255,.55)}
-:root[data-theme="blueprint"] .contact{background:#072a5e}
-:root[data-theme="blueprint"] .portrait{border-color:var(--ink)}
+.pid{margin:2px 0 22px;padding:clamp(14px,2.5vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.pid-title{margin:0 0 10px;font-size:13px;font-weight:750}
+.pid-scroll{overflow-x:auto}
+.pid svg{display:block;width:100%;min-width:440px;height:auto;color:var(--ink)}
+.pid .pipe,.pid .vessel,.pid .rod,.pid .valve,.pid .plc{stroke:var(--ink);fill:none}
+.pid .pipe{stroke-width:3}.pid .vessel{stroke-width:3}.pid .rod{stroke-width:2.5}.pid .plc{stroke-width:2.5;fill:var(--surface)}
+.pid .valve{stroke-width:2.5;fill:var(--surface)}
+.pid .tip{fill:var(--ink)}
+.pid .sig{stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
+#pid-liq{fill:var(--accent);opacity:.4}
+.pid text{fill:var(--ink);font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}
+.pid .bub circle{fill:var(--surface);stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
+.pid .bub text{font-size:13px}
+.pid .bub[data-on=true] circle{fill:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.pid .pump-c{fill:var(--surface);stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
+.pid .pump-t{fill:var(--ink)}
+#pid-pump[data-on=true] .pump-c{fill:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.pid .flow{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:6 8;animation:pidflow .8s linear infinite;transition:opacity .3s}
+@keyframes pidflow{to{stroke-dashoffset:-14}}
+.pid[data-pump=off] .flow-in,.pid[data-out=off] .flow-out{opacity:0}
+.pid[data-run=off] .flow{animation-play-state:paused}
+.pid-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
+.pid-ctrl label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;flex-wrap:wrap}
+.pid-ctrl input{width:min(180px,50vw);accent-color:var(--accent)}
+.pid-ctrl output{color:var(--muted);min-width:3ch}
+.pid-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pid-stats span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
+.pid-stats b{color:var(--ink);font-weight:700;margin-left:4px}
+.pid-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
 </style>
 <script src="theme.js"></script>
 </head>
@@ -333,7 +303,7 @@ footer{padding-bottom:100px}
 <a class="btn" href="https://linkedin.com/in/thambaradahanayaka" target="_blank" rel="noopener">LinkedIn</a>
 </div>
 </div>
-<div class="pf"><img class="portrait" src="images/profile.webp" alt="Thambara Dahanayaka" width="640" height="640"></div>
+<img class="portrait" src="images/profile.webp" alt="Thambara Dahanayaka" width="640" height="640">
 </div>
 <div class="stats">
 <div class="stat"><strong>85%+</strong><span>monthly mechanical efficiency on can and bottle filling lines</span></div>
@@ -413,6 +383,39 @@ footer{padding-bottom:100px}
 <div class="p-head"><span class="project-index">Project 03</span><div class="project-type"><strong>Industrial training project</strong><span>Ansell Lanka, 2024</span></div></div>
 <h3>PLC Based Floatless Tank Level Monitoring Prototype</h3>
 <p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank level monitoring by using a floatless level control arrangement with Omron components.</p>
+<div class="pid" id="pid" data-pump="on" data-out="on" data-run="on">
+<h4 class="pid-title">Interactive P&amp;ID: level control loop</h4>
+<div class="pid-scroll"><svg viewBox="0 0 560 340" role="img" aria-label="P and ID of a tank with high and low level probes, a PLC and a pump">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<clipPath id="tk"><rect x="201.5" y="51.5" width="117" height="197" rx="9"/></clipPath></defs>
+<path class="pipe" d="M20 30H60"/>
+<path class="pipe" d="M100 30H260V48" marker-end="url(#ah)"/>
+<path class="pipe" d="M260 250V280H416" marker-end="url(#ah)"/>
+<path class="flow flow-in" d="M20 30H60M100 30H260V46"/>
+<path class="flow flow-out" d="M260 250V280H412"/>
+<rect id="pid-liq" x="200" y="112" width="120" height="136" clip-path="url(#tk)"/>
+<rect class="vessel" x="200" y="50" width="120" height="200" rx="10"/>
+<line class="rod" x1="320" y1="81" x2="288" y2="81"/><circle class="tip" cx="288" cy="81" r="4"/>
+<line class="rod" x1="320" y1="199" x2="288" y2="199"/><circle class="tip" cx="288" cy="199" r="4"/>
+<path class="sig" d="M320 81H361"/><path class="sig" d="M320 199H361"/>
+<g class="bub" id="pid-lsh" data-on="false"><circle cx="385" cy="81" r="24"/><text x="385" y="79" text-anchor="middle">LSH</text><text x="385" y="95" text-anchor="middle">101</text></g>
+<g class="bub" id="pid-lsl" data-on="true"><circle cx="385" cy="199" r="24"/><text x="385" y="197" text-anchor="middle">LSL</text><text x="385" y="213" text-anchor="middle">101</text></g>
+<path class="sig" d="M409 81H432V125H450"/><path class="sig" d="M409 199H432V155H450"/>
+<rect class="plc" x="450" y="105" width="90" height="70" rx="4"/><text x="495" y="146" text-anchor="middle">PLC</text>
+<path class="sig" d="M495 175V322H80V54" marker-end="url(#ah)"/>
+<g id="pid-pump" data-on="true"><circle class="pump-c" cx="80" cy="30" r="20"/><path class="pump-t" d="M72 20L92 30L72 40z"/></g>
+<path class="valve" d="M318 270L342 290V270L318 290z"/>
+<text x="20" y="14">Supply</text><text x="112" y="68">P101</text><text x="200" y="270">T101</text>
+<text x="330" y="260" text-anchor="middle">HV102</text><text x="340" y="306" text-anchor="middle">To process</text>
+</svg></div>
+<div class="pid-ctrl">
+<label>Outflow demand <input id="pid-demand" type="range" min="0" max="100" value="40"><output id="pid-dv">40%</output></label>
+<button type="button" class="mini" id="pid-pause">Pause</button>
+</div>
+<div class="pid-stats"><span>Level <b id="pid-level">60%</b></span><span>LSH <b id="pid-s-h">Clear</b></span><span>LSL <b id="pid-s-l">Covered</b></span><span>Pump <b id="pid-s-p">Running</b></span></div>
+<p class="pid-note">A simplified example of how a floatless level switch loop works, not the exact plant drawing. When the level falls to the low probe (LSL), the PLC starts the pump. It runs until the level reaches the high probe (LSH). With no float, nothing mechanical can jam or wear. Solid lines are process pipes and dashed lines are electrical signals.</p>
+</div>
+
 
 <div class="chips"><span class="chip">Omron</span><span class="chip">Floatless level control</span><span class="chip">PLC</span><span class="chip">Industrial automation</span><span class="chip">Sensors</span></div>
 <button class="inspect-btn" type="button">Open in inspector</button>
@@ -531,46 +534,6 @@ footer{padding-bottom:100px}
 </div>
 </div></section>
 
-<section id="lab"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Engineering lab</div><h2>Interactive lab</h2></div></div>
-<div class="lab-grid">
-<div class="panel lab-card" id="oee">
-<h3>OEE calculator</h3>
-<p class="lab-note">OEE is availability times performance times quality. Move the sliders to see how each loss pulls it down. Example values only, not project data.</p>
-<div class="oee">
-<div class="gauge"><svg viewBox="0 0 120 68" aria-hidden="true"><path class="g-bg" d="M10 60A50 50 0 0 1 110 60"/><path class="g-fg" id="g-fg" d="M10 60A50 50 0 0 1 110 60" pathLength="100" stroke-dasharray="0 100"/></svg><div class="g-val"><output id="oee-val">0%</output><span>OEE</span></div></div>
-<div class="sliders">
-<label>Availability <output id="o-a">90%</output><input id="a" type="range" min="40" max="100" value="90"></label>
-<label>Performance <output id="o-p">85%</output><input id="p" type="range" min="40" max="100" value="85"></label>
-<label>Quality <output id="o-q">95%</output><input id="q" type="range" min="70" max="100" value="95"></label>
-</div>
-</div>
-<div class="loss" aria-hidden="true">
-<div><span>After availability</span><span class="bar"><i id="l1"></i></span></div>
-<div><span>After performance</span><span class="bar"><i id="l2"></i></span></div>
-<div><span>After quality (OEE)</span><span class="bar"><i id="l3"></i></span></div>
-</div>
-<p class="verdict" id="o-verdict" aria-live="polite"></p>
-<div class="presets"><button type="button" class="mini" data-preset="78,82,94">Example around 60%</button><button type="button" class="mini" data-preset="92,95,98">Example around 85%</button></div>
-</div>
-<div class="panel lab-card" id="line">
-<h3>Filling line simulator</h3>
-<p class="lab-note">Select a machine to stop it. In a line like this, one stop starves the machines after it and blocks the ones before it. The machine families come from my KHS OEM training, and the order is a simplified example.</p>
-<div class="flow" data-run="on" role="group" aria-label="Filling line machines">
-<button type="button" class="node" aria-pressed="false" data-name="The process stage"><span class="nm">Process</span><small>Innopro</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
-<button type="button" class="node" aria-pressed="false" data-name="The filler"><span class="nm">Filling</span><small>Innofill</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
-<button type="button" class="node" aria-pressed="false" data-name="The pasteuriser"><span class="nm">Pasteurising</span><small>Innopas</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
-<button type="button" class="node" aria-pressed="false" data-name="The inspection unit"><span class="nm">Inspection</span><small>Innocheck</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
-<button type="button" class="node" aria-pressed="false" data-name="The packer"><span class="nm">Packing</span><small>Innopack</small><span class="st">Running</span></button><span class="belt" aria-hidden="true"></span>
-<button type="button" class="node" aria-pressed="false" data-name="The palletiser"><span class="nm">Palletising</span><small>Innopal</small><span class="st">Running</span></button>
-</div>
-<div class="readout"><span>Line output</span><b id="lo">100%</b></div>
-<p class="verdict" id="lmsg" aria-live="polite"></p>
-<div class="presets"><button type="button" class="mini" id="lreset">Reset line</button></div>
-</div>
-</div>
-</div></section>
-
 <section id="experience"><div class="wrap">
   <div class="section-head"><div><div class="kicker">Professional journey</div><h2>Industry experience.</h2></div>
     
@@ -640,22 +603,9 @@ footer{padding-bottom:100px}
   </div>
 </div></section>
 </main>
-<footer><div class="wrap">
-<div class="tblock" aria-label="Drawing title block">
-<div><span>Drawing</span><b>Engineering portfolio</b></div>
-<div><span>Drawn by</span><b>T. Dahanayaka</b></div>
-<div><span>Location</span><b>Galle, Sri Lanka</b></div>
-<div><span>Scale</span><b>1:1</b></div>
-<div><span>Units</span><b>mm</b></div>
-<div><span>Sheet</span><b>1 of 1</b></div>
-<div><span>Revision</span><b>2026</b></div>
-</div>
-© 2026 Thambara Dahanayaka. Galle, Sri Lanka.
-</div></footer>
-
+<footer><div class="wrap">© 2026 Thambara Dahanayaka. Galle, Sri Lanka.</div></footer>
 <div class="progress" aria-hidden="true"></div>
-<div class="ruler" aria-hidden="true"><i></i></div>
-<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#lab" data-spy="lab" data-tip="Lab" data-key="4" aria-label="Lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="5" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="6" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="7" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
+<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="4" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="5" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="6" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
 <div class="scrim" hidden></div>
 <aside class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Project inspector" hidden>
 <header><div><span class="i-frame"></span><strong class="i-title"></strong></div>
