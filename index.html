@@ -281,6 +281,53 @@ footer{padding-bottom:100px}
 .pid-stats span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
 .pid-stats b{color:var(--ink);font-weight:700;margin-left:4px}
 .pid-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+
+/* ===== creative layer ===== */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:15px 0}
+.track{display:flex;width:max-content;animation:marq 55s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.set{display:flex;flex:none}
+.set span{display:inline-flex;align-items:center;padding:0 22px;font-weight:650;font-size:15px;color:var(--body);white-space:nowrap}
+.set span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:44px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{width:auto;flex-wrap:wrap;justify-content:center;animation:none}.set.dup{display:none}.set{flex-wrap:wrap;justify-content:center}}
+.glance{padding:44px 0 0;border-top:0}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"now now time edu" "now now focus focus" "tools tools tools tools";gap:14px}
+.t-now{grid-area:now}.t-time{grid-area:time}.t-edu{grid-area:edu}.t-focus{grid-area:focus}.t-tools{grid-area:tools}
+.tile{position:relative;overflow:hidden;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:22px;background:var(--surface);transition:transform .25s ease,border-color .2s;will-change:transform}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ink) 9%,transparent),transparent 70%)}
+.tile:hover::after{opacity:1}
+.t-label{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.t-label span{text-transform:none;letter-spacing:0;font-weight:500;font-size:12.5px}
+.tile h3{margin:0 0 8px;font-size:clamp(20px,2.2vw,26px);line-height:1.15;letter-spacing:-.02em}
+.tile p{margin:0;font-size:14.5px;color:var(--muted)}
+.t-now{background:var(--accent);border-color:var(--accent);color:var(--on-accent);display:flex;flex-direction:column;justify-content:flex-end;min-height:260px}
+.t-now .t-label,.t-now p{color:inherit;opacity:.85}
+.t-now h3{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.04em}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.t-label:has(.pulse){justify-content:flex-start}
+.clock{font-size:clamp(38px,4.4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.clock output{display:block}
+.focus{display:flex;flex-wrap:wrap;gap:8px}
+.fgo{min-height:40px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:650;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.fgo:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t-tools{background:var(--surface2)}
+.toolbox{display:flex;flex-wrap:wrap;gap:8px}
+.js .toolbox{display:block;position:relative;height:240px;border-radius:14px;background:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px) 0 0/18px 18px}
+.sticker{padding:8px 15px;border-radius:12px;border:1.5px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--accent)) 20%,var(--surface));color:var(--ink);font-weight:700;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.js .sticker{position:absolute;left:0;top:0;transform:rotate(var(--r,0deg))}
+.sticker:hover{box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.sticker.drag{cursor:grabbing;transform:rotate(var(--r,0deg)) scale(1.08);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.js .w{opacity:.3;transition:opacity .25s}
+.js .w.on{opacity:1}
+.ring{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:100;opacity:0;display:none;transition:width .2s,height .2s,background .2s,opacity .2s}
+@media(pointer:fine){.ring{display:block}}
+.ring.on{opacity:.9}
+.ring.hot{width:58px;height:58px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.hero-bottom .btn{transition:transform .2s ease}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"now now" "time edu" "focus focus" "tools tools"}.t-now{min-height:220px}}
+@media(max-width:480px){.bento{grid-template-columns:1fr;grid-template-areas:"now" "time" "edu" "focus" "tools"}.glance{padding-top:30px}.set span{padding:0 16px;font-size:14px}.set span::after{margin-left:32px}}
 </style>
 <script src="theme.js"></script>
 </head>
@@ -318,8 +365,17 @@ footer{padding-bottom:100px}
 <span class="pill">AMIE (SL)</span>
 </div>
 </div></header>
+<div class="marquee" aria-hidden="true"><div class="track"><div class="set"><span>Python</span><span>R / RStudio</span><span>Power BI</span><span>ANOVA</span><span>Tukey’s HSD</span><span>Chi square</span><span>Quality KPIs</span><span>Digital transformation</span><span>OEE</span><span>Time study</span><span>Process improvement</span><span>Pneumatics</span><span>SOP</span><span>Operator training</span><span>Quality improvement</span><span>Omron</span><span>Floatless level control</span><span>PLC</span><span>Industrial automation</span><span>Sensors</span><span>Proximity sensor</span><span>Omron PLC</span><span>Ladder logic</span><span>Counter logic</span><span>EinScan 3D scanning</span><span>Reverse engineering</span><span>SolidWorks</span><span>Fusion 360</span></div><div class="set dup"><span>Python</span><span>R / RStudio</span><span>Power BI</span><span>ANOVA</span><span>Tukey’s HSD</span><span>Chi square</span><span>Quality KPIs</span><span>Digital transformation</span><span>OEE</span><span>Time study</span><span>Process improvement</span><span>Pneumatics</span><span>SOP</span><span>Operator training</span><span>Quality improvement</span><span>Omron</span><span>Floatless level control</span><span>PLC</span><span>Industrial automation</span><span>Sensors</span><span>Proximity sensor</span><span>Omron PLC</span><span>Ladder logic</span><span>Counter logic</span><span>EinScan 3D scanning</span><span>Reverse engineering</span><span>SolidWorks</span><span>Fusion 360</span></div></div></div>
 
 <div id="main"></div>
+<section id="glance" class="glance"><div class="wrap"><div class="bento">
+<div class="tile t-now"><div class="t-label"><i class="pulse"></i>Current role</div><h3>Mechanical Engineer</h3><p>Ceylon Beverage International, Horana. Preventive and breakdown maintenance, root cause analysis and improvement work on the can and bottle filling lines since October 2025.</p></div>
+<div class="tile t-time"><div class="t-label">Local time</div><div class="clock"><output id="clock">00:00</output></div><p>Galle, Sri Lanka</p></div>
+<div class="tile t-edu"><div class="t-label">Degree</div><h3>BSc Engineering (Hons)</h3><p>University of Peradeniya, 2021 to 2025</p></div>
+<div class="tile t-focus"><div class="t-label">Browse projects by area</div><div class="focus"><button type="button" class="fgo" data-go="maintenance">Maintenance</button><button type="button" class="fgo" data-go="automation">Automation</button><button type="button" class="fgo" data-go="process">Process</button><button type="button" class="fgo" data-go="data">Data</button><button type="button" class="fgo" data-go="design">Design</button></div></div>
+<div class="tile t-tools"><div class="t-label">Toolbox <span>Drag the tools around</span></div><div class="toolbox" id="toolbox"><span class="sticker" tabindex="0" role="button" aria-label="SolidWorks. Drag or use arrow keys to move" style="--c:#ff7262">SolidWorks</span><span class="sticker" tabindex="0" role="button" aria-label="Fusion 360. Drag or use arrow keys to move" style="--c:#a259ff">Fusion 360</span><span class="sticker" tabindex="0" role="button" aria-label="AutoCAD. Drag or use arrow keys to move" style="--c:#1abcfe">AutoCAD</span><span class="sticker" tabindex="0" role="button" aria-label="KeyShot. Drag or use arrow keys to move" style="--c:#0acf83">KeyShot</span><span class="sticker" tabindex="0" role="button" aria-label="Python. Drag or use arrow keys to move" style="--c:#ffb020">Python</span><span class="sticker" tabindex="0" role="button" aria-label="R. Drag or use arrow keys to move" style="--c:#ff7262">R</span><span class="sticker" tabindex="0" role="button" aria-label="MATLAB. Drag or use arrow keys to move" style="--c:#a259ff">MATLAB</span><span class="sticker" tabindex="0" role="button" aria-label="Power BI. Drag or use arrow keys to move" style="--c:#1abcfe">Power BI</span><span class="sticker" tabindex="0" role="button" aria-label="Minitab. Drag or use arrow keys to move" style="--c:#0acf83">Minitab</span><span class="sticker" tabindex="0" role="button" aria-label="Excel. Drag or use arrow keys to move" style="--c:#ffb020">Excel</span><span class="sticker" tabindex="0" role="button" aria-label="SAP. Drag or use arrow keys to move" style="--c:#ff7262">SAP</span><span class="sticker" tabindex="0" role="button" aria-label="Omron PLC. Drag or use arrow keys to move" style="--c:#a259ff">Omron PLC</span><span class="sticker" tabindex="0" role="button" aria-label="SCADA. Drag or use arrow keys to move" style="--c:#1abcfe">SCADA</span><span class="sticker" tabindex="0" role="button" aria-label="Primavera P6. Drag or use arrow keys to move" style="--c:#0acf83">Primavera P6</span><span class="sticker" tabindex="0" role="button" aria-label="Arduino. Drag or use arrow keys to move" style="--c:#ffb020">Arduino</span></div></div>
+</div></div></section>
+
 <section id="about"><div class="wrap">
   <div class="section-head"><div><div class="kicker">Profile</div><h2>Engineering with a systems mindset.</h2></div>
     <p class="section-intro">My interests span the shop floor and the design desk: understanding how equipment behaves, why processes lose performance, and how better systems can be designed.</p>
@@ -605,7 +661,8 @@ footer{padding-bottom:100px}
 </main>
 <footer><div class="wrap">© 2026 Thambara Dahanayaka. Galle, Sri Lanka.</div></footer>
 <div class="progress" aria-hidden="true"></div>
-<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="4" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="5" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="6" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
+<div class="ring" aria-hidden="true"></div>
+<div class="dock" role="navigation" aria-label="Sections"><a href="#top" data-spy="top" data-tip="Intro" data-key="1" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></a><a href="#about" data-spy="about glance" data-tip="About" data-key="2" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></a><a href="#projects" data-spy="projects" data-tip="Projects" data-key="3" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M3 9h18M2 15h18"/></svg></a><a href="#experience" data-spy="experience" data-tip="Experience" data-key="4" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg></a><a href="#skills" data-spy="skills education" data-tip="Skills" data-key="5" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></a><a href="#contact" data-spy="contact" data-tip="Contact" data-key="6" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg></a><span class="sep"></span><button id="theme" type="button" data-tip="Theme" data-key="T" aria-label="Toggle light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button></div>
 <div class="scrim" hidden></div>
 <aside class="inspect" id="inspect" role="dialog" aria-modal="true" aria-label="Project inspector" hidden>
 <header><div><span class="i-frame"></span><strong class="i-title"></strong></div>
