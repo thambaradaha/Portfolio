@@ -252,36 +252,79 @@ footer{padding-bottom:100px}
 /* ===== P and ID ===== */
 .mini{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;cursor:pointer}
 .mini:hover{border-color:var(--fig)}
-.pid{margin:2px 0 22px;padding:clamp(14px,2.5vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
-.pid-title{margin:0 0 10px;font-size:13px;font-weight:750}
-.pid-scroll{overflow-x:auto}
-.pid svg{display:block;width:100%;min-width:440px;height:auto;color:var(--ink)}
-.pid .pipe,.pid .vessel,.pid .rod,.pid .valve,.pid .plc{stroke:var(--ink);fill:none}
-.pid .pipe{stroke-width:3}.pid .vessel{stroke-width:3}.pid .rod{stroke-width:2.5}.pid .plc{stroke-width:2.5;fill:var(--surface)}
-.pid .valve{stroke-width:2.5;fill:var(--surface)}
-.pid .tip{fill:var(--ink)}
+.pid{margin:2px 0 24px;padding:clamp(14px,2.5vw,22px);border:1px solid var(--line);border-radius:16px;background:var(--surface2)}
+.pid-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;margin-bottom:14px}
+.pid-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pid-head h4{margin:4px 0 0;font-size:clamp(16px,1.8vw,19px);letter-spacing:-.01em}
+.pid-mode{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:800;letter-spacing:.08em}
+.pid-mode i{width:8px;height:8px;border-radius:50%;background:#0acf83}
+.pid[data-run=off] .pid-mode i{background:#e0a02b}
+.pid-main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.pid-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.pid svg{display:block;width:100%;min-width:560px;height:auto;color:var(--ink)}
+.pid .frame{fill:none;stroke:var(--line);stroke-width:1.2}
+.pid .pipe,.pid .vessel,.pid .rod,.pid .valve,.pid .plc,.pid .box,.pid .flag,.pid .mot,.pid .lcirc{stroke:var(--ink);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pid .pipe{stroke-width:3}.pid .pipe.thin{stroke-width:2}
+.pid .vessel{stroke-width:3;fill:none}
+.pid .rod{stroke-width:2.5}
+.pid .valve{stroke-width:2.2;fill:var(--surface)}
+.pid .plc{stroke-width:2.5;fill:var(--surface)}
+.pid .box,.pid .flag,.pid .mot{stroke-width:2;fill:var(--surface)}
+.pid .tick{stroke:var(--muted);stroke-width:1.5}
 .pid .sig{stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
-#pid-liq{fill:var(--accent);opacity:.4}
-.pid text{fill:var(--ink);font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}
+.pid .gs1{stop-color:var(--accent);stop-opacity:.6}.pid .gs2{stop-color:var(--accent);stop-opacity:.25}
+.pid .liq{fill:url(#lg)}
+.pid .surf{fill:var(--accent);opacity:.9}
+.pid text{fill:var(--ink);font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.pid text.sm{font-size:11px;font-weight:500;fill:var(--muted)}
+.pid text.b{font-size:15px;font-weight:800}
 .pid .bub circle{fill:var(--surface);stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
-.pid .bub text{font-size:13px}
-.pid .bub[data-on=true] circle{fill:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+.pid .bub text{font-size:12.5px}
+.pid .bub[data-on=true] circle{fill:color-mix(in srgb,var(--accent) 35%,var(--surface))}
+.pid .tip{fill:var(--ink);transition:fill .2s}.pid .tip[data-on=true]{fill:var(--accent)}
 .pid .pump-c{fill:var(--surface);stroke:var(--ink);stroke-width:2.5;transition:fill .2s}
-.pid .pump-t{fill:var(--ink)}
-#pid-pump[data-on=true] .pump-c{fill:color-mix(in srgb,var(--accent) 38%,var(--surface))}
+#pid-pump[data-on=true] .pump-c{fill:color-mix(in srgb,var(--accent) 35%,var(--surface))}
+.pid .imp path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.pid .imp{transform-box:fill-box;transform-origin:center}
+.pid[data-pump=on][data-run=on] .imp{animation:pidspin 1.1s linear infinite}
+@keyframes pidspin{to{transform:rotate(360deg)}}
 .pid .flow{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:6 8;animation:pidflow .8s linear infinite;transition:opacity .3s}
 @keyframes pidflow{to{stroke-dashoffset:-14}}
 .pid[data-pump=off] .flow-in,.pid[data-out=off] .flow-out{opacity:0}
 .pid[data-run=off] .flow{animation-play-state:paused}
-.pid-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:14px}
-.pid-ctrl label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;flex-wrap:wrap}
-.pid-ctrl input{width:min(180px,50vw);accent-color:var(--accent)}
-.pid-ctrl output{color:var(--muted);min-width:3ch}
-.pid-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pid-stats span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:13px;color:var(--muted)}
-.pid-stats b{color:var(--ink);font-weight:700;margin-left:4px}
-.pid-note{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
-
+.pid .lcirc{stroke-width:2}.pid .lspoke{stroke:var(--ink);stroke-width:1.6;fill:none}
+.hmi{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.hmi-title{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.hmi-level{display:flex;gap:16px;align-items:stretch}
+.vbar{position:relative;width:38px;height:132px;border:1px solid var(--ink);border-radius:6px;background:var(--surface2);overflow:hidden;flex:none}
+.vbar i{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 55%,transparent));opacity:.85;transition:height .25s linear}
+.vbar .mk{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink)}
+.vbar .mk.h{bottom:85%}.vbar .mk.l{bottom:25%}
+.hmi-val{display:flex;flex-direction:column;justify-content:flex-end}
+.hmi-val b{font-size:36px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hmi-val span{font-size:12px;color:var(--muted);margin-top:4px}
+.leds{list-style:none;margin:16px 0;padding:0;display:grid;gap:9px;font-size:13px}
+.leds li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:10px}
+.leds b{font-size:12px;font-weight:700;color:var(--muted)}
+.led{width:10px;height:10px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:background .2s,box-shadow .2s}
+.led[data-on=true]{background:#0acf83;box-shadow:0 0 8px #0acf83}
+#led-h[data-on=true]{background:#e0a02b;box-shadow:0 0 8px #e0a02b}
+.hmi-dem{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;font-weight:650}
+.hmi-dem output{color:var(--muted)}
+.hmi-dem input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.hmi-btns{display:flex;gap:8px;margin-top:14px}
+.pid-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pid-docs h5{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pid-docs p{margin:0;font-size:13.5px;color:var(--body)}
+.pid-docs table{width:100%;border-collapse:collapse;font-size:13px}
+.pid-docs th,.pid-docs td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pid-docs th{font-size:11px;font-weight:700;color:var(--muted)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend svg{flex:none}
+.legend .pipe{stroke-width:3}
+.pid-note{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
+@media(max-width:1000px){.pid-main{grid-template-columns:1fr}}
 /* ===== creative layer ===== */
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:15px 0}
 .track{display:flex;width:max-content;animation:marq 55s linear infinite}
@@ -292,8 +335,8 @@ footer{padding-bottom:100px}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{width:auto;flex-wrap:wrap;justify-content:center;animation:none}.set.dup{display:none}.set{flex-wrap:wrap;justify-content:center}}
 .glance{padding:44px 0 0;border-top:0}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"now now time edu" "now now focus focus" "tools tools tools tools";gap:14px}
-.t-now{grid-area:now}.t-time{grid-area:time}.t-edu{grid-area:edu}.t-focus{grid-area:focus}.t-tools{grid-area:tools}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"now now time edu" "now now focus focus";gap:14px}
+.t-now{grid-area:now}.t-time{grid-area:time}.t-edu{grid-area:edu}.t-focus{grid-area:focus}
 .tile{position:relative;overflow:hidden;padding:clamp(18px,2.4vw,26px);border:1px solid var(--line);border-radius:22px;background:var(--surface);transition:transform .25s ease,border-color .2s;will-change:transform}
 .tile::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ink) 9%,transparent),transparent 70%)}
 .tile:hover::after{opacity:1}
@@ -312,13 +355,6 @@ footer{padding-bottom:100px}
 .focus{display:flex;flex-wrap:wrap;gap:8px}
 .fgo{min-height:40px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:650;font-size:13.5px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .fgo:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.t-tools{background:var(--surface2)}
-.toolbox{display:flex;flex-wrap:wrap;gap:8px}
-.js .toolbox{display:block;position:relative;height:240px;border-radius:14px;background:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px) 0 0/18px 18px}
-.sticker{padding:8px 15px;border-radius:12px;border:1.5px solid var(--c,var(--line));background:color-mix(in srgb,var(--c,var(--accent)) 20%,var(--surface));color:var(--ink);font-weight:700;font-size:14px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-.js .sticker{position:absolute;left:0;top:0;transform:rotate(var(--r,0deg))}
-.sticker:hover{box-shadow:0 6px 16px rgba(0,0,0,.14)}
-.sticker.drag{cursor:grabbing;transform:rotate(var(--r,0deg)) scale(1.08);box-shadow:0 12px 26px rgba(0,0,0,.22)}
 .js .w{opacity:.3;transition:opacity .25s}
 .js .w.on{opacity:1}
 .ring{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:100;opacity:0;display:none;transition:width .2s,height .2s,background .2s,opacity .2s}
@@ -326,8 +362,8 @@ footer{padding-bottom:100px}
 .ring.on{opacity:.9}
 .ring.hot{width:58px;height:58px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .hero-bottom .btn{transition:transform .2s ease}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"now now" "time edu" "focus focus" "tools tools"}.t-now{min-height:220px}}
-@media(max-width:480px){.bento{grid-template-columns:1fr;grid-template-areas:"now" "time" "edu" "focus" "tools"}.glance{padding-top:30px}.set span{padding:0 16px;font-size:14px}.set span::after{margin-left:32px}}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"now now" "time edu" "focus focus"}.t-now{min-height:220px}}
+@media(max-width:480px){.bento{grid-template-columns:1fr;grid-template-areas:"now" "time" "edu" "focus"}.glance{padding-top:30px}.set span{padding:0 16px;font-size:14px}.set span::after{margin-left:32px}}
 </style>
 <script src="theme.js"></script>
 </head>
@@ -373,7 +409,6 @@ footer{padding-bottom:100px}
 <div class="tile t-time"><div class="t-label">Local time</div><div class="clock"><output id="clock">00:00</output></div><p>Galle, Sri Lanka</p></div>
 <div class="tile t-edu"><div class="t-label">Degree</div><h3>BSc Engineering (Hons)</h3><p>University of Peradeniya, 2021 to 2025</p></div>
 <div class="tile t-focus"><div class="t-label">Browse projects by area</div><div class="focus"><button type="button" class="fgo" data-go="maintenance">Maintenance</button><button type="button" class="fgo" data-go="automation">Automation</button><button type="button" class="fgo" data-go="process">Process</button><button type="button" class="fgo" data-go="data">Data</button><button type="button" class="fgo" data-go="design">Design</button></div></div>
-<div class="tile t-tools"><div class="t-label">Toolbox <span>Drag the tools around</span></div><div class="toolbox" id="toolbox"><span class="sticker" tabindex="0" role="button" aria-label="SolidWorks. Drag or use arrow keys to move" style="--c:#ff7262">SolidWorks</span><span class="sticker" tabindex="0" role="button" aria-label="Fusion 360. Drag or use arrow keys to move" style="--c:#a259ff">Fusion 360</span><span class="sticker" tabindex="0" role="button" aria-label="AutoCAD. Drag or use arrow keys to move" style="--c:#1abcfe">AutoCAD</span><span class="sticker" tabindex="0" role="button" aria-label="KeyShot. Drag or use arrow keys to move" style="--c:#0acf83">KeyShot</span><span class="sticker" tabindex="0" role="button" aria-label="Python. Drag or use arrow keys to move" style="--c:#ffb020">Python</span><span class="sticker" tabindex="0" role="button" aria-label="R. Drag or use arrow keys to move" style="--c:#ff7262">R</span><span class="sticker" tabindex="0" role="button" aria-label="MATLAB. Drag or use arrow keys to move" style="--c:#a259ff">MATLAB</span><span class="sticker" tabindex="0" role="button" aria-label="Power BI. Drag or use arrow keys to move" style="--c:#1abcfe">Power BI</span><span class="sticker" tabindex="0" role="button" aria-label="Minitab. Drag or use arrow keys to move" style="--c:#0acf83">Minitab</span><span class="sticker" tabindex="0" role="button" aria-label="Excel. Drag or use arrow keys to move" style="--c:#ffb020">Excel</span><span class="sticker" tabindex="0" role="button" aria-label="SAP. Drag or use arrow keys to move" style="--c:#ff7262">SAP</span><span class="sticker" tabindex="0" role="button" aria-label="Omron PLC. Drag or use arrow keys to move" style="--c:#a259ff">Omron PLC</span><span class="sticker" tabindex="0" role="button" aria-label="SCADA. Drag or use arrow keys to move" style="--c:#1abcfe">SCADA</span><span class="sticker" tabindex="0" role="button" aria-label="Primavera P6. Drag or use arrow keys to move" style="--c:#0acf83">Primavera P6</span><span class="sticker" tabindex="0" role="button" aria-label="Arduino. Drag or use arrow keys to move" style="--c:#ffb020">Arduino</span></div></div>
 </div></div></section>
 
 <section id="about"><div class="wrap">
@@ -440,36 +475,83 @@ footer{padding-bottom:100px}
 <h3>PLC Based Floatless Tank Level Monitoring Prototype</h3>
 <p class="project-lead">An industrial automation prototype intended to reduce reliance on manual tank level monitoring by using a floatless level control arrangement with Omron components.</p>
 <div class="pid" id="pid" data-pump="on" data-out="on" data-run="on">
-<h4 class="pid-title">Interactive P&amp;ID: level control loop</h4>
-<div class="pid-scroll"><svg viewBox="0 0 560 340" role="img" aria-label="P and ID of a tank with high and low level probes, a PLC and a pump">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
-<clipPath id="tk"><rect x="201.5" y="51.5" width="117" height="197" rx="9"/></clipPath></defs>
-<path class="pipe" d="M20 30H60"/>
-<path class="pipe" d="M100 30H260V48" marker-end="url(#ah)"/>
-<path class="pipe" d="M260 250V280H416" marker-end="url(#ah)"/>
-<path class="flow flow-in" d="M20 30H60M100 30H260V46"/>
-<path class="flow flow-out" d="M260 250V280H412"/>
-<rect id="pid-liq" x="200" y="112" width="120" height="136" clip-path="url(#tk)"/>
-<rect class="vessel" x="200" y="50" width="120" height="200" rx="10"/>
-<line class="rod" x1="320" y1="81" x2="288" y2="81"/><circle class="tip" cx="288" cy="81" r="4"/>
-<line class="rod" x1="320" y1="199" x2="288" y2="199"/><circle class="tip" cx="288" cy="199" r="4"/>
-<path class="sig" d="M320 81H361"/><path class="sig" d="M320 199H361"/>
-<g class="bub" id="pid-lsh" data-on="false"><circle cx="385" cy="81" r="24"/><text x="385" y="79" text-anchor="middle">LSH</text><text x="385" y="95" text-anchor="middle">101</text></g>
-<g class="bub" id="pid-lsl" data-on="true"><circle cx="385" cy="199" r="24"/><text x="385" y="197" text-anchor="middle">LSL</text><text x="385" y="213" text-anchor="middle">101</text></g>
-<path class="sig" d="M409 81H432V125H450"/><path class="sig" d="M409 199H432V155H450"/>
-<rect class="plc" x="450" y="105" width="90" height="70" rx="4"/><text x="495" y="146" text-anchor="middle">PLC</text>
-<path class="sig" d="M495 175V322H80V54" marker-end="url(#ah)"/>
-<g id="pid-pump" data-on="true"><circle class="pump-c" cx="80" cy="30" r="20"/><path class="pump-t" d="M72 20L92 30L72 40z"/></g>
-<path class="valve" d="M318 270L342 290V270L318 290z"/>
-<text x="20" y="14">Supply</text><text x="112" y="68">P101</text><text x="200" y="270">T101</text>
-<text x="330" y="260" text-anchor="middle">HV102</text><text x="340" y="306" text-anchor="middle">To process</text>
+<div class="pid-head"><div><div class="pid-kicker">P&amp;ID, illustrative</div><h4>Tank level control with floatless level switches</h4></div><span class="pid-mode"><i></i><span id="pid-mode">AUTO</span></span></div>
+<div class="pid-main">
+<div class="pid-scroll"><svg viewBox="0 -24 760 444" role="img" aria-label="P and ID showing supply, manual valve HV 101, pump P 101 with motor, non return valve NRV 101, tank T 101 with high and low level probes, PLC, contactor K 101 and outlet valve HV 102">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<clipPath id="tk"><path d="M370 110A70 28 0 0 1 510 110V300A70 28 0 0 1 370 300Z"/></clipPath>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop class="gs1" offset="0"/><stop class="gs2" offset="1"/></linearGradient>
+</defs>
+<rect class="frame" x="2" y="-22" width="756" height="440" rx="6"/>
+<path class="pipe" d="M80 110H230V94"/>
+<path class="pipe" d="M230 46V30H410V84" marker-end="url(#ah)"/>
+<path class="pipe" d="M440 328V372H648" marker-end="url(#ah)"/>
+<path class="flow flow-in" d="M80 110H230V96M230 44V30H410V80"/>
+<path class="flow flow-out" d="M440 328V372H644"/>
+<g clip-path="url(#tk)"><rect id="pid-liq" class="liq" x="360" y="192" width="160" height="142"/><rect id="pid-surf" class="surf" x="360" y="190" width="160" height="3"/></g>
+<path class="vessel" d="M370 110A70 28 0 0 1 510 110V300A70 28 0 0 1 370 300Z"/>
+<path class="tick" d="M362 110H370M362 164.5H370M362 219H370M362 273.5H370M362 328H370"/>
+<text class="sm" x="356" y="114" text-anchor="end">100</text><text class="sm" x="356" y="168.5" text-anchor="end">75</text><text class="sm" x="356" y="223" text-anchor="end">50</text><text class="sm" x="356" y="277.5" text-anchor="end">25</text><text class="sm" x="356" y="332" text-anchor="end">0</text>
+<text class="sm" x="356" y="92" text-anchor="end">Level %</text>
+<line class="rod" x1="510" y1="143" x2="464" y2="143"/><circle class="tip" id="tip-h" data-on="false" cx="464" cy="143" r="4.5"/>
+<line class="rod" x1="510" y1="274" x2="464" y2="274"/><circle class="tip" id="tip-l" data-on="true" cx="464" cy="274" r="4.5"/>
+<path class="sig" d="M510 143H556"/><path class="sig" d="M510 274H556"/>
+<g class="bub" id="pid-lsh" data-on="false"><circle cx="582" cy="143" r="26"/><text x="582" y="140" text-anchor="middle">LSH</text><text x="582" y="156" text-anchor="middle">101</text></g>
+<g class="bub" id="pid-lsl" data-on="true"><circle cx="582" cy="274" r="26"/><text x="582" y="271" text-anchor="middle">LSL</text><text x="582" y="287" text-anchor="middle">101</text></g>
+<text class="sm" x="582" y="187" text-anchor="middle">High level</text><text class="sm" x="582" y="318" text-anchor="middle">Low level</text>
+<path class="sig" d="M608 143H630V192H650"/><path class="sig" d="M608 274H630V230H650"/>
+<rect class="plc" x="650" y="170" width="90" height="80" rx="5"/>
+<text class="b" x="695" y="205" text-anchor="middle">PLC</text><text class="sm" x="695" y="224" text-anchor="middle">2 inputs</text><text class="sm" x="695" y="239" text-anchor="middle">1 output</text>
+<path class="sig" d="M695 170V10H186V56" marker-end="url(#ah)"/>
+<rect class="box" x="540" y="-2" width="62" height="24" rx="3"/><text x="571" y="15" text-anchor="middle">K 101</text>
+<path class="flag" d="M16 98H66L80 110L66 122H16Z"/><text x="41" y="114" text-anchor="middle">Supply</text>
+<path class="valve" d="M128 100L152 120V100L128 120Z"/><text class="sm" x="140" y="90" text-anchor="middle">HV 101</text>
+<circle class="mot" cx="186" cy="70" r="14"/><text x="186" y="75" text-anchor="middle">M</text><path class="pipe thin" d="M200 70H206"/>
+<g id="pid-pump" data-on="true"><circle class="pump-c" cx="230" cy="70" r="24"/><g class="imp"><path d="M230 70V54M230 70L243.9 78M230 70L216.1 78"/></g></g>
+<text class="b" x="262" y="72">P 101</text><text class="sm" x="262" y="86">Transfer pump</text>
+<path class="valve" d="M312 22L326 30L312 38Z"/><path class="pipe thin" d="M328 22V38"/><text class="sm" x="320" y="54" text-anchor="middle">NRV 101</text>
+<path class="valve" d="M528 362L552 382V362L528 382Z"/><path class="pipe thin" d="M540 372V356M532 356H548"/><text class="sm" x="540" y="344" text-anchor="middle">HV 102</text>
+<path class="flag" d="M650 360H706L720 372L706 384H650Z"/><text x="678" y="376" text-anchor="middle">Process</text>
+<text class="b" x="372" y="350">T 101</text><text class="sm" x="372" y="364">Process tank</text>
 </svg></div>
-<div class="pid-ctrl">
-<label>Outflow demand <input id="pid-demand" type="range" min="0" max="100" value="40"><output id="pid-dv">40%</output></label>
-<button type="button" class="mini" id="pid-pause">Pause</button>
+<aside class="hmi" aria-label="Operator view">
+<div class="hmi-title">Operator view</div>
+<div class="hmi-level"><div class="vbar"><i id="hmi-bar"></i><span class="mk h"></span><span class="mk l"></span></div><div class="hmi-val"><b id="pid-level">60%</b><span>Tank level</span></div></div>
+<ul class="leds">
+<li><i class="led" id="led-h" data-on="false"></i><span>LSH 101 high level</span><b id="pid-s-h">Clear</b></li>
+<li><i class="led" id="led-l" data-on="true"></i><span>LSL 101 low level</span><b id="pid-s-l">Covered</b></li>
+<li><i class="led" id="led-p" data-on="true"></i><span>P 101 pump</span><b id="pid-s-p">Running</b></li>
+</ul>
+<label class="hmi-dem">Process demand <output id="pid-dv">40%</output><input id="pid-demand" type="range" min="0" max="100" value="40"></label>
+<div class="hmi-btns"><button type="button" class="mini" id="pid-pause">Pause</button><button type="button" class="mini" id="pid-reset">Reset</button></div>
+</aside>
 </div>
-<div class="pid-stats"><span>Level <b id="pid-level">60%</b></span><span>LSH <b id="pid-s-h">Clear</b></span><span>LSL <b id="pid-s-l">Covered</b></span><span>Pump <b id="pid-s-p">Running</b></span></div>
-<p class="pid-note">A simplified example of how a floatless level switch loop works, not the exact plant drawing. When the level falls to the low probe (LSL), the PLC starts the pump. It runs until the level reaches the high probe (LSH). With no float, nothing mechanical can jam or wear. Solid lines are process pipes and dashed lines are electrical signals.</p>
+<div class="pid-docs">
+<div><h5>Control narrative</h5><p>The PLC reads two level probes. When the liquid falls below LSL 101, the PLC energises contactor K 101 and pump P 101 starts. The pump keeps running while the tank fills, even after LSL 101 is covered again. When the level reaches LSH 101, the contactor drops out and the pump stops. The probes have no moving float, so there is nothing to jam, stick or wear.</p></div>
+<div><h5>Cause and effect</h5><table><thead><tr><th>Input</th><th>Condition</th><th>Action</th></tr></thead><tbody>
+<tr><td>LSL 101</td><td>Uncovered</td><td>Start P 101</td></tr>
+<tr><td>LSL 101</td><td>Covered, LSH 101 clear</td><td>Hold last state</td></tr>
+<tr><td>LSH 101</td><td>Covered</td><td>Stop P 101</td></tr>
+</tbody></table></div>
+<div><h5>Equipment and instruments</h5><table><thead><tr><th>Tag</th><th>Description</th></tr></thead><tbody>
+<tr><td>T 101</td><td>Process tank, vertical</td></tr>
+<tr><td>P 101</td><td>Transfer pump with motor M</td></tr>
+<tr><td>K 101</td><td>Motor contactor</td></tr>
+<tr><td>LSH 101, LSL 101</td><td>Level probes, floatless</td></tr>
+<tr><td>HV 101, HV 102</td><td>Manual valves</td></tr>
+<tr><td>NRV 101</td><td>Non return valve</td></tr>
+<tr><td>PLC</td><td>Controller, 2 inputs and 1 output</td></tr>
+</tbody></table></div>
+<div><h5>Legend</h5><ul class="legend">
+<li><svg width="40" height="16" aria-hidden="true"><path class="pipe" d="M2 8H38"/></svg>Process pipe</li>
+<li><svg width="40" height="16" aria-hidden="true"><path class="sig" d="M2 8H38"/></svg>Electrical signal</li>
+<li><svg width="40" height="16" aria-hidden="true"><circle class="lcirc" cx="20" cy="8" r="7"/></svg>Field instrument</li>
+<li><svg width="40" height="16" aria-hidden="true"><path class="valve" d="M10 2L30 14V2L10 14Z"/></svg>Valve</li>
+<li><svg width="40" height="16" aria-hidden="true"><circle class="lcirc" cx="20" cy="8" r="7"/><path class="lspoke" d="M20 8V3M20 8L24 10M20 8L16 10"/></svg>Pump</li>
+</ul></div>
+</div>
+<p class="pid-note">An illustrative drawing of the floatless level switch concept used in this project. Tag numbers and equipment are examples, not the plant drawing.</p>
 </div>
 
 

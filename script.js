@@ -197,22 +197,31 @@ addEventListener('keydown', e => {
 /* P and ID level loop */
 const pid = $('#pid');
 if (pid) {
-  const liq = $('#pid-liq'), lsh = $('#pid-lsh'), lsl = $('#pid-lsl'), pump = $('#pid-pump');
-  const dem = $('#pid-demand'), btn = $('#pid-pause');
-  const TOP = 52, H = 196, LOW = 25, HIGH = 85, IN = 10;
+  const liq = $('#pid-liq'), surf = $('#pid-surf'), lsh = $('#pid-lsh'), lsl = $('#pid-lsl'), pump = $('#pid-pump');
+  const dem = $('#pid-demand'), btn = $('#pid-pause'), bar = $('#hmi-bar');
+  const Y0 = 328, SPAN = 218, LOW = 25, HIGH = 85, IN = 10;
   let L = 60, on = true, running = true, last = 0, raf = 0;
+  const flag = (id, v) => { const el = $(id); if (el) el.dataset.on = v; };
   const paint = () => {
-    liq.setAttribute('y', TOP + H * (1 - L / 100));
-    liq.setAttribute('height', H * L / 100);
+    const y = Y0 - SPAN * L / 100;
+    liq.setAttribute('y', y); liq.setAttribute('height', 334 - y); surf.setAttribute('y', y - 1.5);
     const h = L >= HIGH, l = L > LOW;
     lsh.dataset.on = h; lsl.dataset.on = l; pump.dataset.on = on;
+    flag('#tip-h', h); flag('#tip-l', l); flag('#led-h', h); flag('#led-l', l); flag('#led-p', on);
     pid.dataset.pump = on ? 'on' : 'off';
     pid.dataset.out = +dem.value > 0 && L > 0 ? 'on' : 'off';
+    bar.style.height = L + '%';
     $('#pid-level').textContent = Math.round(L) + '%';
     $('#pid-s-h').textContent = h ? 'Covered' : 'Clear';
     $('#pid-s-l').textContent = l ? 'Covered' : 'Clear';
     $('#pid-s-p').textContent = on ? 'Running' : 'Stopped';
     $('#pid-dv').textContent = dem.value + '%';
+  };
+  const setRun = v => {
+    running = v;
+    btn.textContent = v ? 'Pause' : 'Resume';
+    pid.dataset.run = v ? 'on' : 'off';
+    $('#pid-mode').textContent = v ? 'AUTO' : 'PAUSED';
   };
   const tick = t => {
     const dt = Math.min(0.1, (t - last) / 1000 || 0); last = t;
@@ -228,13 +237,11 @@ if (pid) {
     if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(tick); }
   }).observe(pid);
   dem.addEventListener('input', paint);
-  btn.addEventListener('click', () => {
-    running = !running;
-    btn.textContent = running ? 'Pause' : 'Resume';
-    pid.dataset.run = running ? 'on' : 'off';
-  });
+  btn.addEventListener('click', () => setRun(!running));
+  $('#pid-reset').addEventListener('click', () => { L = 60; on = true; dem.value = 40; setRun(true); paint(); });
   paint();
 }
+
 /* local time in Galle */
 const clock = $('#clock');
 if (clock) {
@@ -249,59 +256,13 @@ $$('[data-go]').forEach(b => b.addEventListener('click', () => {
   $('#projects').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }));
 
-/* draggable toolbox */
-const box = $('#toolbox');
-if (box) {
-  const stickers = $$('.sticker', box);
-  let z = 10, lastW = 0;
-  const clamp = (v, max) => Math.max(0, Math.min(max, v));
-  const layout = () => {
-    lastW = box.clientWidth;
-    let x = 10, y = 10, rowH = 0;
-    stickers.forEach((s, i) => {
-      const w = s.offsetWidth, h = s.offsetHeight;
-      if (x + w > lastW - 10) { x = 10; y += rowH + 12; rowH = 0; }
-      s.style.left = x + 'px'; s.style.top = y + 'px';
-      s.style.setProperty('--r', ((i * 37) % 9 - 4) + 'deg');
-      x += w + 12; rowH = Math.max(rowH, h);
-    });
-    box.style.height = Math.max(240, y + rowH + 20) + 'px';
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
-  let rt = 0;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (box.clientWidth !== lastW) layout(); }, 200); });
-  stickers.forEach(s => {
-    let id = null, sx = 0, sy = 0, ox = 0, oy = 0;
-    s.addEventListener('pointerdown', e => {
-      id = e.pointerId; s.setPointerCapture(id);
-      sx = e.clientX; sy = e.clientY; ox = s.offsetLeft; oy = s.offsetTop;
-      s.classList.add('drag'); s.style.zIndex = ++z;
-    });
-    s.addEventListener('pointermove', e => {
-      if (id !== e.pointerId) return;
-      s.style.left = clamp(ox + e.clientX - sx, box.clientWidth - s.offsetWidth) + 'px';
-      s.style.top = clamp(oy + e.clientY - sy, box.clientHeight - s.offsetHeight) + 'px';
-    });
-    const end = e => { if (id !== e.pointerId) return; id = null; s.classList.remove('drag'); };
-    s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
-    s.addEventListener('keydown', e => {
-      const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      s.style.left = clamp(s.offsetLeft + d[0], box.clientWidth - s.offsetWidth) + 'px';
-      s.style.top = clamp(s.offsetTop + d[1], box.clientHeight - s.offsetHeight) + 'px';
-    });
-  });
-}
-
 /* spotlight, tilt and magnetic buttons (mouse only) */
 if (matchMedia('(pointer: fine)').matches && !reduce) {
   $$('.tile').forEach(t => {
-    const tilt = !t.classList.contains('t-tools');
     t.addEventListener('pointermove', e => {
       const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       t.style.setProperty('--mx', x * 100 + '%'); t.style.setProperty('--my', y * 100 + '%');
-      if (tilt) t.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 6) + 'deg) rotateY(' + ((x - 0.5) * 8) + 'deg) translateY(-2px)';
+      t.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * 6) + 'deg) rotateY(' + ((x - 0.5) * 8) + 'deg) translateY(-2px)';
     });
     t.addEventListener('pointerleave', () => { t.style.transform = ''; });
   });
@@ -317,7 +278,7 @@ if (matchMedia('(pointer: fine)').matches && !reduce) {
     let tx = -100, ty = -100, rx = tx, ry = ty;
     addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; ring.classList.add('on'); }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => ring.classList.remove('on'));
-    document.addEventListener('pointerover', e => ring.classList.toggle('hot', !!e.target.closest('a,button,summary,.sticker,input')));
+    document.addEventListener('pointerover', e => ring.classList.toggle('hot', !!e.target.closest('a,button,summary,input')));
     (function loop() {
       rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
