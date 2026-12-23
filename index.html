@@ -319,10 +319,12 @@ footer{padding-bottom:100px}
 .pid-docs table{width:100%;border-collapse:collapse;font-size:13px}
 .pid-docs th,.pid-docs td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .pid-docs th{font-size:11px;font-weight:700;color:var(--muted)}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13px}
-.legend li{display:flex;align-items:center;gap:12px}
+.legend-bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.legend-bar>span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--body)}
+.legend li{display:flex;align-items:center;gap:7px}
 .legend svg{flex:none}
-.legend .pipe{stroke-width:3}
+.legend .pipe{stroke-width:2.5}
 .pid-note{margin:16px 0 0;font-size:12.5px;color:var(--muted)}
 @media(max-width:1000px){.pid-main{grid-template-columns:1fr}}
 /* ===== creative layer ===== */
@@ -527,6 +529,13 @@ footer{padding-bottom:100px}
 <div class="hmi-btns"><button type="button" class="mini" id="pid-pause">Pause</button><button type="button" class="mini" id="pid-reset">Reset</button></div>
 </aside>
 </div>
+<div class="legend-bar"><span>Legend</span><ul class="legend">
+<li><svg width="28" height="12" aria-hidden="true"><path class="pipe" d="M1 6H27"/></svg>Process pipe</li>
+<li><svg width="28" height="12" aria-hidden="true"><path class="sig" d="M1 6H27"/></svg>Electrical signal</li>
+<li><svg width="16" height="12" aria-hidden="true"><circle class="lcirc" cx="8" cy="6" r="5"/></svg>Instrument</li>
+<li><svg width="20" height="12" aria-hidden="true"><path class="valve" d="M2 1L18 11V1L2 11Z"/></svg>Valve</li>
+<li><svg width="16" height="12" aria-hidden="true"><circle class="lcirc" cx="8" cy="6" r="5"/><path class="lspoke" d="M8 6V2M8 6L11 8M8 6L5 8"/></svg>Pump</li>
+</ul></div>
 <div class="pid-docs">
 <div><h5>Control narrative</h5><p>The PLC reads two level probes. When the liquid falls below LSL 101, the PLC energises contactor K 101 and pump P 101 starts. The pump keeps running while the tank fills, even after LSL 101 is covered again. When the level reaches LSH 101, the contactor drops out and the pump stops. The probes have no moving float, so there is nothing to jam, stick or wear.</p></div>
 <div><h5>Cause and effect</h5><table><thead><tr><th>Input</th><th>Condition</th><th>Action</th></tr></thead><tbody>
@@ -543,13 +552,6 @@ footer{padding-bottom:100px}
 <tr><td>NRV 101</td><td>Non return valve</td></tr>
 <tr><td>PLC</td><td>Controller, 2 inputs and 1 output</td></tr>
 </tbody></table></div>
-<div><h5>Legend</h5><ul class="legend">
-<li><svg width="40" height="16" aria-hidden="true"><path class="pipe" d="M2 8H38"/></svg>Process pipe</li>
-<li><svg width="40" height="16" aria-hidden="true"><path class="sig" d="M2 8H38"/></svg>Electrical signal</li>
-<li><svg width="40" height="16" aria-hidden="true"><circle class="lcirc" cx="20" cy="8" r="7"/></svg>Field instrument</li>
-<li><svg width="40" height="16" aria-hidden="true"><path class="valve" d="M10 2L30 14V2L10 14Z"/></svg>Valve</li>
-<li><svg width="40" height="16" aria-hidden="true"><circle class="lcirc" cx="20" cy="8" r="7"/><path class="lspoke" d="M20 8V3M20 8L24 10M20 8L16 10"/></svg>Pump</li>
-</ul></div>
 </div>
 <p class="pid-note">An illustrative drawing of the floatless level switch concept used in this project. Tag numbers and equipment are examples, not the plant drawing.</p>
 </div>
